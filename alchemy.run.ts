@@ -1,4 +1,6 @@
+import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Convex from "@alchemy.run/convex";
+import { withRunRecord } from "@samebase/alchemy-kit/run-record";
 import * as Alchemy from "alchemy";
 import * as RemovalPolicy from "alchemy/RemovalPolicy";
 import * as Duration from "effect/Duration";
@@ -8,12 +10,28 @@ import { http } from "./src/http.ts";
 import { Counter, Headlines, Publish, publish, read, submit } from "./src/press.ts";
 import { printEdition } from "./src/print.ts";
 
+// Local demos keep their own state and never touch the shared deployment.
+const repository = process.env.GITHUB_REPOSITORY;
+
 export default Alchemy.Stack(
-  "MinutePress",
-  { providers: Convex.providers(), state: Alchemy.localState() },
+  repository ?? "MinutePress",
+  {
+    providers: Convex.providers(),
+    state: repository
+      ? withRunRecord(Cloudflare.state({ workerName: "alchemy-convex-example-state" }))
+      : Alchemy.localState(),
+  },
   Effect.gen(function* () {
-    const project = yield* Convex.Project("Project").pipe(RemovalPolicy.destroy());
-    const deployment = yield* Convex.Deployment("Deployment", { project, type: "preview" });
+    const production = (yield* Alchemy.Stage) === "prod";
+    const project = yield* Convex.Project("Project").pipe(
+      production ? RemovalPolicy.protect() : RemovalPolicy.destroy(),
+    );
+    const deployment = yield* Convex.Deployment("Deployment", {
+      project,
+      ...(production
+        ? { type: "prod", reference: "prod/minute-press", isDefault: true }
+        : { type: "preview" }),
+    });
 
     yield* Convex.Functions("Press", {
       deployment,

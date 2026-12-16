@@ -20,7 +20,9 @@
     "effect": "4.2.0"
   },
   "devDependencies": {
+    "@alchemy.run/cloudflare": "https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4244:b7311a9",
     "@effect/platform-node": "4.2.0",
+    "@samebase/alchemy-kit": "0.15.0",
     "@types/node": "^24.0.0",
     "typescript": "~5.9.3"
   }

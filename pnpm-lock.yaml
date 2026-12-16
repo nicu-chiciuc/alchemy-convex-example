@@ -24,9 +24,15 @@ importers:
         specifier: 4.2.0
         version: 4.2.0
     devDependencies:
+      '@alchemy.run/cloudflare':
+        specifier: https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4244:b7311a9
+        version: https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4244:b7311a9(@cloudflare/workers-types@5.20261214.1)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(@types/node@24.19.5)(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)(typescript@5.9.3)
       '@effect/platform-node':
         specifier: 4.2.0
         version: 4.2.0(effect@4.2.0)(redis@6.4.0)
+      '@samebase/alchemy-kit':
+        specifier: 0.15.0
+        version: 0.15.0(@alchemy.run/cloudflare@https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4244:b7311a9(@cloudflare/workers-types@5.20261214.1)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(@types/node@24.19.5)(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)(typescript@5.9.3))(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)
       '@types/node':
         specifier: ^24.0.0
         version: 24.19.5
@@ -35,6 +41,54 @@ importers:
         version: 5.9.3
 
 packages:
+
+  '@alchemy.run/acme@https://pkg.alchemy.run/@alchemy.run/acme/-/79f5dfd41d9e5a907c33fc75a88a5d3eb00e76570bb8b28b8f5897667bdebc24.tgz':
+    resolution: {integrity: sha512-54XRMe7CqZaktjlD6cN3N4jtFuBVf7RXQTLpC/vIbx2V8aqO0YrpaoS7Zeor61PCKljCyp0tHX2a726rs8CEMw==, tarball: https://pkg.alchemy.run/@alchemy.run/acme/-/79f5dfd41d9e5a907c33fc75a88a5d3eb00e76570bb8b28b8f5897667bdebc24.tgz}
+    version: 2.0.0-beta.88
+    peerDependencies:
+      alchemy: https://pkg.alchemy.run/alchemy/-/1ed631ae019487b40b0dfd32923380d04f2a0cc192a0e441fd6088cd181fe58e.tgz
+      effect: ~4.2.0
+
+  '@alchemy.run/cloudflare-runtime@https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/ac2d6171b986f701e6e3c26fb0ae46163e09a5f5de6f8a75437f3685d8142153.tgz':
+    resolution: {integrity: sha512-Hw23G72ibthe+djW6MDR2CKkKx4vh4YOC/POY6gzla3mt9/yXJhWsp9IdH8Ne8TyfDObvruYpEuQhLWDXjLPkg==, tarball: https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/ac2d6171b986f701e6e3c26fb0ae46163e09a5f5de6f8a75437f3685d8142153.tgz}
+    version: 2.0.0-beta.88
+    peerDependencies:
+      '@distilled.cloud/cloudflare': https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz
+      '@effect/platform-bun': ~4.2.0
+      '@effect/platform-node': ~4.2.0
+      effect: ~4.2.0
+      rolldown: 1.2.16
+      vite: ^7.0.0 || ^8.0.0
+    peerDependenciesMeta:
+      '@effect/platform-bun':
+        optional: true
+      '@effect/platform-node':
+        optional: true
+      rolldown:
+        optional: true
+      vite:
+        optional: true
+
+  '@alchemy.run/cloudflare@https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4244:b7311a9':
+    resolution: {integrity: sha512-AtnfsAHuUucWgMxH9Qvn5UCFCJlflEvg2wkqj3Hn7HKRC77BgMulnuLiexqS+04af3hKMwvnGrgsJ0GUGU5BVw==, tarball: https://pkg.alchemy.run/@alchemy.run/cloudflare/-/e8143fd455c52322a0fb977b021ceead1ba4b0af5f53c5e8ddb6cf1890204385.tgz}
+    version: 2.0.0-beta.88
+    peerDependencies:
+      '@alchemy.run/frontend-frameworks': https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/-/f2f12251cf907343646e034eda5c744a79ce0b255ca88689c86b2e6fc3e8a3d5.tgz
+      '@cloudflare/workers-types': ^5.0.0
+      '@effect/platform-bun': ~4.2.0
+      '@effect/platform-node': ~4.2.0
+      alchemy: https://pkg.alchemy.run/alchemy/-/1ed631ae019487b40b0dfd32923380d04f2a0cc192a0e441fd6088cd181fe58e.tgz
+      effect: ~4.2.0
+      vite: ^7.0.0 || ^8.0.0
+    peerDependenciesMeta:
+      '@alchemy.run/frontend-frameworks':
+        optional: true
+      '@effect/platform-bun':
+        optional: true
+      '@effect/platform-node':
+        optional: true
+      vite:
+        optional: true
 
   '@alchemy.run/convex@https://pkg.alchemy.run/@alchemy.run/convex/pr:4244:b7311a9':
     resolution: {integrity: sha512-lmfr9sWXn+4aDnFV0+axXoC1R5/7BTv9lt04sRZ0kE9+lF3whB4Kw/0RItRm/47tIM1FFbKYOxaUKOfpEWFm1Q==, tarball: https://pkg.alchemy.run/@alchemy.run/convex/-/6ec6dab624eaf491c57ae275352cc51f872afbfa7246582314550e5957cfc9e9.tgz}
@@ -52,6 +106,17 @@ packages:
       '@alchemy.run/docker':
         optional: true
       '@distilled.cloud/aws':
+        optional: true
+
+  '@alchemy.run/docker@https://pkg.alchemy.run/@alchemy.run/docker/-/36decb69bbebcc57464cd79d24a60d5bcd973ee9b05070cf766ac8bf6428cb4f.tgz':
+    resolution: {integrity: sha512-ktnx7wdqMWrptK+r8PJKM/sfa4cnJkr02WUz8dqvDuFPlF02305utmEbvY5BlxCAm3I22z7K6yfHXZf1nNXRTQ==, tarball: https://pkg.alchemy.run/@alchemy.run/docker/-/36decb69bbebcc57464cd79d24a60d5bcd973ee9b05070cf766ac8bf6428cb4f.tgz}
+    version: 2.0.0-beta.88
+    peerDependencies:
+      '@effect/platform-bun': ~4.2.0
+      alchemy: https://pkg.alchemy.run/alchemy/-/1ed631ae019487b40b0dfd32923380d04f2a0cc192a0e441fd6088cd181fe58e.tgz
+      effect: ~4.2.0
+    peerDependenciesMeta:
+      '@effect/platform-bun':
         optional: true
 
   '@alchemy.run/node-utils@https://pkg.alchemy.run/@alchemy.run/node-utils/-/cff7fb7be9734e229605523b67a089e5e93c9acadd059c5e60dc8bb6cb21edfd.tgz':
@@ -72,6 +137,41 @@ packages:
       react-devtools-core:
         optional: true
 
+  '@alchemy.run/sql@https://pkg.alchemy.run/@alchemy.run/sql/-/fc4df53c546c8bd5e73819609f85afcbb21b5c95f7c01efffbbba8a7665024c9.tgz':
+    resolution: {integrity: sha512-c02RgJqe+4eFta6sC7s9WwGDd1fYjJ9g1aSlHwuodvZ4JqhD/74Cdg5wSzjAQ+o4WSOQZzHdkz1hDWNs5R5FtQ==, tarball: https://pkg.alchemy.run/@alchemy.run/sql/-/fc4df53c546c8bd5e73819609f85afcbb21b5c95f7c01efffbbba8a7665024c9.tgz}
+    version: 2.0.0-beta.88
+    peerDependencies:
+      '@cloudflare/workers-types': ^5.0.0
+      '@effect/sql-d1': ~4.2.0
+      '@effect/sql-libsql': ~4.2.0
+      '@effect/sql-mysql2': ~4.2.0
+      '@effect/sql-pg': ~4.2.0
+      '@types/pg': ^8.20.0
+      alchemy: https://pkg.alchemy.run/alchemy/-/1ed631ae019487b40b0dfd32923380d04f2a0cc192a0e441fd6088cd181fe58e.tgz
+      effect: ~4.2.0
+      mysql2: ^3.24.2
+      pg: ^8.22.0
+      tedious: ^20.4.3
+    peerDependenciesMeta:
+      '@cloudflare/workers-types':
+        optional: true
+      '@effect/sql-d1':
+        optional: true
+      '@effect/sql-libsql':
+        optional: true
+      '@effect/sql-mysql2':
+        optional: true
+      '@effect/sql-pg':
+        optional: true
+      '@types/pg':
+        optional: true
+      mysql2:
+        optional: true
+      pg:
+        optional: true
+      tedious:
+        optional: true
+
   '@babel/helper-string-parser@7.29.20':
     resolution: {integrity: sha512-sPRQqeKNPZPktD7DhGmytVyH0Ay2SSAMww5db18ElaHSYjeQAJU6sDteBQSNRK9lJyOMPReVD5AzsFDAE2vhew==}
     engines: {node: '>=6.9.0'}
@@ -89,10 +189,76 @@ packages:
     resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
     engines: {node: '>=6.9.0'}
 
+  '@cloudflare/unenv-preset@2.16.2':
+    resolution: {integrity: sha512-JBP1+Z7ZSNG/d4mRP+y8VC5dka3tZVMLEZRvS+rzQ4DGV1EoxRFQckcJTTkXbHSQiTj0DtNI01Zwb/V2fX0mvQ==}
+    peerDependencies:
+      unenv: 2.0.0-rc.24
+      workerd: '>1.20260305.0 <2.0.0-0'
+    peerDependenciesMeta:
+      workerd:
+        optional: true
+
+  '@cloudflare/workerd-darwin-64@1.20261117.1':
+    resolution: {integrity: sha512-qfAYw6iPoey0BmPsp4z5ARWOa+XSBD3gQzmcBI2ql9pKTSA5eEC8F1oI6BIk/FVguhomfSn5gS4RzbWhTd/EpQ==}
+    engines: {node: '>=16'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@cloudflare/workerd-darwin-arm64@1.20261117.1':
+    resolution: {integrity: sha512-cInx5Cr9O27oW+ujyI49lTRQZra/lMgWUFiKmGY3jxDncATSxzfQ6udXHkVvK4//1/PfxQTDyMjdQUIN8m6Aqg==}
+    engines: {node: '>=16'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@cloudflare/workerd-linux-64@1.20261117.1':
+    resolution: {integrity: sha512-gZLA8X11m/luZwn+YA3+mDu61vdxNJzpksP/QZqjydKTQ+VUCulsK5gtn9Bqst1p3KJu2kafQpJ1nDQv4B23jA==}
+    engines: {node: '>=16'}
+    cpu: [x64]
+    os: [linux]
+
+  '@cloudflare/workerd-linux-arm64@1.20261117.1':
+    resolution: {integrity: sha512-gxWngFojq41ULKNKb9rpWYvKotN5hT2I/xot+Bpy31cXzrwcTgtDLSMb2t75sW5BJxH7hihFvikgYb577kB3Zg==}
+    engines: {node: '>=16'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@cloudflare/workerd-windows-64@1.20261117.1':
+    resolution: {integrity: sha512-0OR2Btx5EDonOKvvuGDq8rxBSggxoF1ThQjbZN3vsu3GlaF/oXW5f9/iB78OgV0CzMPTi+hZgzc1NR95UJCURA==}
+    engines: {node: '>=16'}
+    cpu: [x64]
+    os: [win32]
+
+  '@cloudflare/workers-types@5.20261214.1':
+    resolution: {integrity: sha512-31ZwUWHenjsDI5VVOqv3BGbgHbxw6GKOLrE9udoIhUAIOFbC9dbnt+zFc+nqtDGWd7hDV8xGu0ZJTCc05GEpSA==}
+
   '@convex-dev/sharded-counter@0.2.4':
     resolution: {integrity: sha512-MUfwqij3guZMnurThVysdx9DxBpGlcqkueaP99VoFyr8AOc/gz4DDiuAj50+u+dSLlhcQzR/aWXPNiFYDUPHfg==}
     peerDependencies:
       convex: ^1.25.4
+
+  '@distilled.cloud/acme@https://pkg.alchemy.run/@distilled.cloud/acme/-/9174799ddbd5e3d66262c37d380fc752140e02f92af04e3ecb1ff7db98b1f2fc.tgz':
+    resolution: {integrity: sha512-/RrFaWS8MtRMJgOEYHbzsAb0I/msj4ZKlVFOT2I1d3YLBaspzfKGxCEgL7QDQ5DcuJfOAjIukThd8hhFGO3AWA==, tarball: https://pkg.alchemy.run/@distilled.cloud/acme/-/9174799ddbd5e3d66262c37d380fc752140e02f92af04e3ecb1ff7db98b1f2fc.tgz}
+    version: 1.0.0-rc.23
+    peerDependencies:
+      effect: ~4.2.0
+
+  '@distilled.cloud/aws4signer@https://pkg.alchemy.run/@distilled.cloud/aws4signer/-/89fb7de711f5d128c6c5e8b7476a60bf7e1b1ab2fe3bb79c7b6386e25cf04b3a.tgz':
+    resolution: {integrity: sha512-DWmSWJ4xR5qXTGvyF5aiGyZnF7vvz8AR2PdbW6JGJC/7b3DAiS4X8QTjDgFaCzpw/0RtywwAsc7tvEjLnPPMCw==, tarball: https://pkg.alchemy.run/@distilled.cloud/aws4signer/-/89fb7de711f5d128c6c5e8b7476a60bf7e1b1ab2fe3bb79c7b6386e25cf04b3a.tgz}
+    version: 1.0.0-rc.23
+    peerDependencies:
+      effect: ~4.2.0
+
+  '@distilled.cloud/aws@https://pkg.alchemy.run/@distilled.cloud/aws/-/33de120fa4e005c0b7740f8cf25413f0fca4161b18a6ae9f2d0cf15c0649efbc.tgz':
+    resolution: {integrity: sha512-zdzx/IFU4f7LVhZye1bNvEob1kLl+esKoT2uJPe1/KcjA9yhvtT5wVgd+qvmME+vibTDWxbprsftPruqoJKfvA==, tarball: https://pkg.alchemy.run/@distilled.cloud/aws/-/33de120fa4e005c0b7740f8cf25413f0fca4161b18a6ae9f2d0cf15c0649efbc.tgz}
+    version: 1.0.0-rc.23
+    peerDependencies:
+      effect: ~4.2.0
+
+  '@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz':
+    resolution: {integrity: sha512-lwML/gGfikCv1QuxO2ieLwZV0mfkjuKZAUfU8GRptLTFq7RXYdo0QKkRS2gVf3w0Wt9Efw4Qu+N9nApwp6cPRw==, tarball: https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz}
+    version: 1.0.0-rc.23
+    peerDependencies:
+      effect: ~4.2.0
 
   '@distilled.cloud/convex@1.0.0-rc.24':
     resolution: {integrity: sha512-c+Eu2/Gi9W2t2dTmaJiWr54IMYBlzp3olkZ/9EPZDutwc667RY0QQ1tEJTGmLSb/FXg8E28LrtKHnTFnj+13vw==}
@@ -110,6 +276,24 @@ packages:
     peerDependencies:
       effect: ~4.2.0
 
+  '@distilled.cloud/iceberg@https://pkg.alchemy.run/@distilled.cloud/iceberg/-/4103ffc4ba4e0e970b44ccb368ed6abd09124fc0e3ba3f4117f989703f4ed287.tgz':
+    resolution: {integrity: sha512-zcCRX1eQdubypqCRLW0XG+pfWU05AU3kqpN+J36XoVjRx95RETHYNeFbyn+SiPRVSn5SXAMAWwhYIUmQOlZIsA==, tarball: https://pkg.alchemy.run/@distilled.cloud/iceberg/-/4103ffc4ba4e0e970b44ccb368ed6abd09124fc0e3ba3f4117f989703f4ed287.tgz}
+    version: 1.0.0-rc.23
+    peerDependencies:
+      effect: ~4.2.0
+
+  '@distilled.cloud/s3@https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz':
+    resolution: {integrity: sha512-XupeO5LfTgdHFQX5+AzorCppOq4DZPfHUO0frXd8IfgBZpyVK6SXLktcntb2qvkf3ACUJ8uZJ2WEG6fspok9kA==, tarball: https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz}
+    version: 1.0.0-rc.23
+    peerDependencies:
+      effect: ~4.2.0
+
+  '@distilled.cloud/upload@https://pkg.alchemy.run/@distilled.cloud/upload/-/eed28170da0d396f63a8de81ca605137ef950595d5784b55d7f94fe746961008.tgz':
+    resolution: {integrity: sha512-nyBj9nJwRjPqdmdl5cp0XrAMMMrsOSucWBd+/dxGxEPoH5hQJrp2uouKb9RIU8FZyWKEYvcWw9hNh3XR2Bo2yw==, tarball: https://pkg.alchemy.run/@distilled.cloud/upload/-/eed28170da0d396f63a8de81ca605137ef950595d5784b55d7f94fe746961008.tgz}
+    version: 1.0.0-rc.23
+    peerDependencies:
+      effect: ~4.2.0
+
   '@effect/platform-node-shared@4.2.0':
     resolution: {integrity: sha512-jDUwIMXXv+K0cGVg/3P/rFeDNbmPZw1gMwLBXIl8YWo4tExNtE2BI6fSpiFG2ivF8vQ80ee9IZZ0D2YMoTXIEg==}
     engines: {node: '>=22.19.0'}
@@ -122,6 +306,14 @@ packages:
     peerDependencies:
       effect: ^4.2.0
       redis: '>=5.1.0 <7.0.0'
+
+  '@effect/sql-d1@4.2.1':
+    resolution: {integrity: sha512-zZY9r3Maefehz3ZmauZNrczJyXpHO+hp4/lqhKw5nvEZ3DG0aelVuoFV0vCUna2+DfeKCR1LUWKfbcYqYd3bnw==}
+    peerDependencies:
+      effect: ^4.2.1
+
+  '@emnapi/runtime@1.11.3':
+    resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
 
   '@esbuild/aix-ppc64@0.27.0':
     resolution: {integrity: sha512-KuZrd2hRjz01y5JK9mEBSD3Vj3mbCvemhT466rSuJYeE/hjuBrHfjjcjMdTm/sz7au+++sdbJZJmuBwQLuw68A==}
@@ -279,12 +471,190 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@img/colour@1.1.0':
+    resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
+    engines: {node: '>=18'}
+
+  '@img/sharp-darwin-arm64@0.35.6':
+    resolution: {integrity: sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A==}
+    engines: {node: '>=20.9.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@img/sharp-darwin-x64@0.35.6':
+    resolution: {integrity: sha512-JmPryNzWaIMVgJp0wtGH9Cnzg2y9iZBCh0ZpydpjX81GrrJ6TV5fdZ2iqY/41dzXZNi7zUfNCrOEO/gyxb9WzA==}
+    engines: {node: '>=20.9.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@img/sharp-freebsd-wasm32@0.35.6':
+    resolution: {integrity: sha512-LJKJXPzEEodPm/sxojGM3Hyw+ZRLEyiGWb7kbFSKp45Myu5z6Nz8AtXvPxRPYLqrovf57fVx2vMJjp8QpyK1kw==}
+    engines: {node: '>=20.9.0'}
+    os: [freebsd]
+
+  '@img/sharp-libvips-darwin-arm64@1.3.5':
+    resolution: {integrity: sha512-MJiGpG6czDeMzK6UdnrrCLYJEouGtLtsqiZZK8MOk0i+GPuKQ+lcpt7Hdi28h5Q0PLGpgTSm1AdWtAxSn6CD+A==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@img/sharp-libvips-darwin-x64@1.3.5':
+    resolution: {integrity: sha512-jFJxbGYWkY2heVwjNBMGq0C3p/iXO185mnTXXHmMsSU++/gUJRKRaeyEkNXAMq4/G5S+0wgI9cgJi6uPI+N1xw==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@img/sharp-libvips-linux-arm64@1.3.5':
+    resolution: {integrity: sha512-uobFASVW42cKPBb+Vzk/ISzq9POzJ2BurZFvZqamTctzBxcAHc8mOBg3m+kxywHoDaOFziZeTg6uCcMv3s3vkA==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@img/sharp-libvips-linux-arm@1.3.5':
+    resolution: {integrity: sha512-rxz62CIW3nu8nVQtjNzLsxU3I590vF3KyD5WIlGAxkFRAF8SRgCxuwJDxMUDFoRXDohHFuBO9l3KNOBY4FfPzQ==}
+    cpu: [arm]
+    os: [linux]
+    libc: [glibc]
+
+  '@img/sharp-libvips-linux-ppc64@1.3.5':
+    resolution: {integrity: sha512-GGNQrxW1GlzSrAYU1s0e6Uf8w24xefGnqxdeC5nebMq/3vG5zhn1nejvUOEmCP97K2W8OnE3jkz+mJiYZonR9g==}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@img/sharp-libvips-linux-riscv64@1.3.5':
+    resolution: {integrity: sha512-GPkVkpYZ0SUIntq4rVW5rdw9MDYCMHnRk4rk7jUb9kyBHaK4hZIyzaco5c4scbcOrihrx00ju2moYIVwaQb76g==}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
+  '@img/sharp-libvips-linux-s390x@1.3.5':
+    resolution: {integrity: sha512-euEyiYAiYzQsQaMiD2ozdHIhv6z7zpQAQ/+DF4U+rK+WX5O/HOtoUG4gzE9RDG3SnH14fjmb0doIETOmSXIXnQ==}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
+  '@img/sharp-libvips-linux-x64@1.3.5':
+    resolution: {integrity: sha512-3VGDsRGFGVidz6AIeLWYxNlo6yZizVkEr0O3dgex6rsNHtCm6jgIj6bseSfOamn8Nq/Hcw6JZ9TxTT5ASjy+Sg==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@img/sharp-libvips-linuxmusl-arm64@1.3.5':
+    resolution: {integrity: sha512-9HL8D3phclHet2O7tYDc2iCvXWwK53K2Aq8vAhyRP0sGlaaPkNrjPSIHB0Zv70OV/k2XEOfM/R/TOQZf5YqTuA==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@img/sharp-libvips-linuxmusl-x64@1.3.5':
+    resolution: {integrity: sha512-jqKulDPZucLJvnGhItA8h48eIiV8NbN5pPhYfv2KOYAA7JhuKSLIyrkhXcSoOpeTGpp6M9ALEPWR3WSD1lWTFg==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@img/sharp-linux-arm64@0.35.6':
+    resolution: {integrity: sha512-XcdFuf3VFqBnbe6GzK2HJVrm4qxZFjvVt7MUO3+kIY2vVVt92/6RgnFlyYPr2jIMMYh2L0u3y6Cu51W+vlDeXg==}
+    engines: {node: '>=20.9.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@img/sharp-linux-arm@0.35.6':
+    resolution: {integrity: sha512-Bt+upJ9wz8U77LRFAX+Js8m4YV77rSJzQaproiujWp+iuGixrb5K7fiB45r4z6Ggr2bNKtwOTAAYz/QwfLtGjw==}
+    engines: {node: '>=20.9.0'}
+    cpu: [arm]
+    os: [linux]
+    libc: [glibc]
+
+  '@img/sharp-linux-ppc64@0.35.6':
+    resolution: {integrity: sha512-kjOL3DyNNtMZp/yMMNjak5F0LrAB0tdkI23mq5vLBqKBbT/z4+Xm3BIt588j/1OIuj2/zT37B6HuuL65KLDUJQ==}
+    engines: {node: '>=20.9.0'}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@img/sharp-linux-riscv64@0.35.6':
+    resolution: {integrity: sha512-Py3xmzx9Kdfon125Y8mhUxty+8HT002EZvXpO/5ChlBUssL7/wTsdioqe90ssgcKUacBIY6XPWDCNy3ga3vO7g==}
+    engines: {node: '>=20.9.0'}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
+  '@img/sharp-linux-s390x@0.35.6':
+    resolution: {integrity: sha512-zaUowlVkx7BNhLh4FwTiR3rPK24BzgdS31V2FBdYZPVPqCjevlWj+UyoEvAjUEsaVAIBBWvJ3ykExLgMAIz/rQ==}
+    engines: {node: '>=20.9.0'}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
+  '@img/sharp-linux-x64@0.35.6':
+    resolution: {integrity: sha512-z3/TzV7HWy04uyYKJwZPoUIbiKeFhDZCfDbnSs8QidcXNT+EIWm5TqveYCRqcpN3prdZsG4rp58ImdPZXmeKQQ==}
+    engines: {node: '>=20.9.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@img/sharp-linuxmusl-arm64@0.35.6':
+    resolution: {integrity: sha512-1Zm1Fls7MArY5PYUDb9NXjm12oKCmhMoT0gd2u+gIzzXURtEe00Z7iBOYmgHmeSOk2vnQt1mQ73wvnRoWLT5Ag==}
+    engines: {node: '>=20.9.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@img/sharp-linuxmusl-x64@0.35.6':
+    resolution: {integrity: sha512-PW4giS1EckJ9xRssMaqByoapbipIlHqeisneFxzyMfe6DzWm7l0n7P/6pYXisNKVG0YCLpGi2O7SHlap0qn7Fg==}
+    engines: {node: '>=20.9.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@img/sharp-wasm32@0.35.6':
+    resolution: {integrity: sha512-rHnklXQRJbyqcbSXK6mKSep9M9XM70xtiYQfwmlgzlWDgXutzvDXRL8Si2lYleuypW1VENqZoupsiKJEaS0kjg==}
+    engines: {node: '>=20.9.0'}
+
+  '@img/sharp-webcontainers-wasm32@0.35.6':
+    resolution: {integrity: sha512-N7Bw58M1wpNGLdW7i0PQ79Mrp9btFePJEee68kD1ucxBcMbEwbQHGrzClqDZ1S7eNDK5LuSqs661VwW9LilAlA==}
+    engines: {node: '>=20.9.0'}
+    cpu: [wasm32]
+
+  '@img/sharp-win32-arm64@0.35.6':
+    resolution: {integrity: sha512-KpzGhqW+gri4DQI2qWNSWFluXyX6Ads+9I+zAvfTzBJGPV77M8fx7pNSrt/U9LiYpgQwLFxINl0QpKckYD5h3A==}
+    engines: {node: '>=20.9.0'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@img/sharp-win32-ia32@0.35.6':
+    resolution: {integrity: sha512-c/6yly6sQDY0C4f95WJ798K6pkzVETMrxCoWeaZAS7G/GKdQAgJXZZ410KhTle0xsmVYn1APJgiuSERRIgX4FQ==}
+    engines: {node: ^20.9.0}
+    cpu: [ia32]
+    os: [win32]
+
+  '@img/sharp-win32-x64@0.35.6':
+    resolution: {integrity: sha512-EUgDbmorr4LYwGXHxhioVad3HkCu3kFVuuDzIQqEKrk6XwOCxXEIgqQchMdZpzfb1rnWLa/jDlC2ZLU5hz6zNQ==}
+    engines: {node: '>=20.9.0'}
+    cpu: [x64]
+    os: [win32]
+
+  '@jridgewell/sourcemap-codec@1.6.0':
+    resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
+
   '@noble/ciphers@2.5.0':
     resolution: {integrity: sha512-8GB6VZwFrAex77/Mu3UBHhoTKxod8lc0yXxoGyhhyp9uXDLBVE4LoIQCJyOcQInmU7s7GcT0jqa3Vm7aTu7Xww==}
     engines: {node: '>= 20.19.0'}
 
   '@oxc-project/types@0.156.0':
     resolution: {integrity: sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==}
+
+  '@puppeteer/browsers@3.3.3':
+    resolution: {integrity: sha512-Spnk3z9f0kdpv2MDtrYKLBgfiOHZS8VpoSPUMRtvNSByTR6cwZqNoQkHebwKTfFiKhzYrFJs4TvEnegFjGAf2g==}
+    engines: {node: '>=22.12.0'}
+    hasBin: true
+    peerDependencies:
+      proxy-agent: '>=8.0.1'
+      yauzl: ^2.10.0 || ^3.4.0
+    peerDependenciesMeta:
+      proxy-agent:
+        optional: true
+      yauzl:
+        optional: true
 
   '@redis/bloom@6.4.0':
     resolution: {integrity: sha512-haBv1OKeJoKxoAxwKEHPDKdoZaLIuWAKNr4VFRF2C3Rjjn7Ese5fijEW6295rMBIyddZfuIOcvH1aZ/yKzy8vQ==}
@@ -421,6 +791,19 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
+  '@samebase/alchemy-kit@0.15.0':
+    resolution: {integrity: sha512-ejIvBO+dCYuu/NGVZJWXXB3qYn8c7O3CsdcdcW76ITyKxQzcy4CBUyWv//haYeqAtX4b4esffwyYTtmGxPjmRQ==}
+    version: 0.15.0
+    engines: {node: '>=22'}
+    hasBin: true
+    peerDependencies:
+      '@alchemy.run/cloudflare': 2.0.0-beta.88
+      alchemy: 2.0.0-beta.88
+      effect: ^4.2.0
+    peerDependenciesMeta:
+      '@alchemy.run/cloudflare':
+        optional: true
+
   '@types/node@24.19.5':
     resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
 
@@ -450,12 +833,33 @@ packages:
       ws:
         optional: true
 
+  ansi-regex@6.6.0:
+    resolution: {integrity: sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==}
+    engines: {node: '>=12'}
+
+  ansi-styles@6.2.3:
+    resolution: {integrity: sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg==}
+    engines: {node: '>=12'}
+
+  capnp-es@0.0.17:
+    resolution: {integrity: sha512-uIm/Aju0TNUkL51aBbhPl/2fWsSMiqDjnTnPYyx6oCAQReGCRDl7kZPDNZFer2WhOwR9+B/72olbxUV1GgoKbw==}
+    hasBin: true
+    peerDependencies:
+      typescript: ^5.7.3 || ^6.0.0
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   capnweb@0.12.0:
     resolution: {integrity: sha512-jgZ/LMtMVTi+RVlooIslH78Gg23XbDTdvcLghWx3oz17D6u5GuJARt+uhZk/wcTo+f81eeabfnow4d3zLBj+JQ==}
 
   chokidar@5.0.0:
     resolution: {integrity: sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw==}
     engines: {node: '>= 20.19.0'}
+
+  cliui@9.0.1:
+    resolution: {integrity: sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==}
+    engines: {node: '>=20'}
 
   convex@1.51.2:
     resolution: {integrity: sha512-FHTW+yxQ8NLTMmEup04gx1tQ+RXizHGmXETTT4w5zSAbrYixBIb3mw7rEFokTQSE/xp9JJbzNjJaAisGC9oxNw==}
@@ -476,13 +880,24 @@ packages:
       react:
         optional: true
 
+  detect-libc@2.1.2:
+    resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
+    engines: {node: '>=8'}
+
   effect@4.2.0:
     resolution: {integrity: sha512-F5lnrhVrAME4UWzeguo4Wi7PEKzWB9hLWa23FU1ZN5j3mY0EgJkLw0Oi+7Xu06IS+ek6Lyhop1lT3mN0+f6yvQ==}
+
+  emoji-regex@10.6.0:
+    resolution: {integrity: sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==}
 
   esbuild@0.27.0:
     resolution: {integrity: sha512-jd0f4NHbD6cALCyGElNpGAOtWxSq46l9X/sWB0Nzd5er4Kz2YTm+Vl0qKFT9KUJvD8+fiO8AvoHhFvEatfVixA==}
     engines: {node: '>=18'}
     hasBin: true
+
+  escalade@3.2.0:
+    resolution: {integrity: sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA==}
+    engines: {node: '>=6'}
 
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
@@ -496,8 +911,31 @@ packages:
   fflate@0.8.4:
     resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
+  get-caller-file@2.0.5:
+    resolution: {integrity: sha512-DyFP3BM/3YHTQOCUL/w0OZHR0lpKeGrxotcHWcqNEdnltqFwXVfhEBQ94eIo34AfQpo0rGki4cyIiftY06h2Fg==}
+    engines: {node: 6.* || 8.* || >= 10.*}
+
+  get-east-asian-width@1.7.0:
+    resolution: {integrity: sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q==}
+    engines: {node: '>=18'}
+
+  magic-string@0.30.21:
+    resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
+
+  mime@4.1.2:
+    resolution: {integrity: sha512-ikRzZ2RwbUVDyL9SsU0f2Phcmav4yq5r8faH5ZZKHtOZrMBLnrQOrj0uvqZ5R1uQnj+RO7Wcklw/lAf81mP9LQ==}
+    engines: {node: '>=16'}
+    hasBin: true
+
+  modern-tar@0.8.7:
+    resolution: {integrity: sha512-q17gyzLiCw2wf/Rcl5c3EA5ynB2hOHb5+qMpbaILOQBaTiBx9bumfXC5sMk0wQrVoLtlBhW77dJTnLArlczsGg==}
+    engines: {node: '>=18.0.0'}
+
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
+
+  pend@1.2.0:
+    resolution: {integrity: sha512-F3asv42UuXchdzt+xXqfW1OGlVBe+mxa2mqI0pg5yAHZPvFmY3Y6drSf/GQ1A86WgWEN9Kzh/WrgKa6iGcHXLg==}
 
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
@@ -521,9 +959,38 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
+    engines: {node: '>=10'}
+    hasBin: true
+
+  sharp@0.35.6:
+    resolution: {integrity: sha512-6MTx2/BiKtKIqmYG49Rovjaw9pSk/CM8w4Dy6gMCPFKw+ZpK/icwIJQnEGlkIzCR+HS4arUBzxNM6sE9CgNyeA==}
+    engines: {node: '>=20.9.0'}
+    peerDependencies:
+      '@types/node': '*'
+    peerDependenciesMeta:
+      '@types/node':
+        optional: true
+
+  string-width@7.2.0:
+    resolution: {integrity: sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ==}
+    engines: {node: '>=18'}
+
+  string-width@8.3.0:
+    resolution: {integrity: sha512-ZbmZM0JCihQN91dWnxoipT2KOEyHqEyfRXUyjuRhW8b/xnqPDoq4gWEVApTVa9db2wN8mmoikgFBbjh71+cGeQ==}
+    engines: {node: '>=20'}
+
+  strip-ansi@7.2.0:
+    resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
+    engines: {node: '>=12'}
+
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
+
+  tslib@2.9.1:
+    resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
   typescript@5.9.3:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
@@ -537,6 +1004,18 @@ packages:
     resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
 
+  unenv@2.0.0-rc.25:
+    resolution: {integrity: sha512-oXXwuT7VhhvYRQdoy9H0f3Qqgo6kTo0Zbh/OzUxFkeSoZ6LtovJjV9Ocd3SnmKmRLndIS8yPFxo1cJbaexhRVA==}
+
+  workerd@1.20261117.1:
+    resolution: {integrity: sha512-iakDbGVtJRiErpWSM5fYT0z3spJ2Mo1x/POsEajBNLqUbTRwm8vMqbB7g8zPN2tzs6eZYNiO5ECyEnAXO9Foxw==}
+    engines: {node: '>=16'}
+    hasBin: true
+
+  wrap-ansi@9.0.2:
+    resolution: {integrity: sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww==}
+    engines: {node: '>=18'}
+
   ws@8.23.1:
     resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
@@ -549,12 +1028,89 @@ packages:
       utf-8-validate:
         optional: true
 
+  y18n@5.0.8:
+    resolution: {integrity: sha512-0pfFzegeDWJHJIAmTLRP2DwHjdF5s7jo9tuztdQxAhINCdvS+3nGINqPd00AphqJR/0LhANUS6/+7SCb98YOfA==}
+    engines: {node: '>=10'}
+
   yaml@2.9.1:
     resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
     engines: {node: '>= 14.6'}
     hasBin: true
 
+  yargs-parser@22.0.0:
+    resolution: {integrity: sha512-rwu/ClNdSMpkSrUb+d6BRsSkLUq1fmfsY6TOpYzTwvwkg1/NRG85KBy3kq++A8LKQwX6lsu+aWad+2khvuXrqw==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=23}
+
+  yargs@18.2.1:
+    resolution: {integrity: sha512-0jkW1G4tKoGBS83KX29iv8yjnnfWi2mpl/llURSvX+ldzzowcb7yfhGNWtoInymcYjRSqh1n/ZfcuJZoc/fZfQ==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=23}
+
+  yauzl@3.4.0:
+    resolution: {integrity: sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==}
+    engines: {node: '>=12'}
+
 snapshots:
+
+  '@alchemy.run/acme@https://pkg.alchemy.run/@alchemy.run/acme/-/79f5dfd41d9e5a907c33fc75a88a5d3eb00e76570bb8b28b8f5897667bdebc24.tgz(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)':
+    dependencies:
+      '@distilled.cloud/acme': https://pkg.alchemy.run/@distilled.cloud/acme/-/9174799ddbd5e3d66262c37d380fc752140e02f92af04e3ecb1ff7db98b1f2fc.tgz(effect@4.2.0)
+      alchemy: https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1)
+      effect: 4.2.0
+
+  '@alchemy.run/cloudflare-runtime@https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/ac2d6171b986f701e6e3c26fb0ae46163e09a5f5de6f8a75437f3685d8142153.tgz(@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.0)(rolldown@1.2.16)(typescript@5.9.3)':
+    dependencies:
+      '@alchemy.run/node-utils': https://pkg.alchemy.run/@alchemy.run/node-utils/-/cff7fb7be9734e229605523b67a089e5e93c9acadd059c5e60dc8bb6cb21edfd.tgz(effect@4.2.0)
+      '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.25)(workerd@1.20261117.1)
+      '@distilled.cloud/cloudflare': https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.0)
+      '@puppeteer/browsers': 3.3.3(yauzl@3.4.0)
+      capnp-es: 0.0.17(typescript@5.9.3)
+      effect: 4.2.0
+      magic-string: 0.30.21
+      mime: 4.1.2
+      sharp: 0.35.6(@types/node@24.19.5)
+      unenv: 2.0.0-rc.25
+      workerd: 1.20261117.1
+      yauzl: 3.4.0
+    optionalDependencies:
+      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.4.0)
+      rolldown: 1.2.16
+    transitivePeerDependencies:
+      - '@types/node'
+      - proxy-agent
+      - typescript
+
+  '@alchemy.run/cloudflare@https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4244:b7311a9(@cloudflare/workers-types@5.20261214.1)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(@types/node@24.19.5)(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)(typescript@5.9.3)':
+    dependencies:
+      '@alchemy.run/acme': https://pkg.alchemy.run/@alchemy.run/acme/-/79f5dfd41d9e5a907c33fc75a88a5d3eb00e76570bb8b28b8f5897667bdebc24.tgz(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)
+      '@alchemy.run/cloudflare-runtime': https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/ac2d6171b986f701e6e3c26fb0ae46163e09a5f5de6f8a75437f3685d8142153.tgz(@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.0)(rolldown@1.2.16)(typescript@5.9.3)
+      '@alchemy.run/docker': https://pkg.alchemy.run/@alchemy.run/docker/-/36decb69bbebcc57464cd79d24a60d5bcd973ee9b05070cf766ac8bf6428cb4f.tgz(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)
+      '@alchemy.run/sql': https://pkg.alchemy.run/@alchemy.run/sql/-/fc4df53c546c8bd5e73819609f85afcbb21b5c95f7c01efffbbba8a7665024c9.tgz(@cloudflare/workers-types@5.20261214.1)(@effect/sql-d1@4.2.1(effect@4.2.0))(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)
+      '@cloudflare/workers-types': 5.20261214.1
+      '@distilled.cloud/aws': https://pkg.alchemy.run/@distilled.cloud/aws/-/33de120fa4e005c0b7740f8cf25413f0fca4161b18a6ae9f2d0cf15c0649efbc.tgz(effect@4.2.0)
+      '@distilled.cloud/aws4signer': https://pkg.alchemy.run/@distilled.cloud/aws4signer/-/89fb7de711f5d128c6c5e8b7476a60bf7e1b1ab2fe3bb79c7b6386e25cf04b3a.tgz(effect@4.2.0)
+      '@distilled.cloud/cloudflare': https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.0)
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
+      '@distilled.cloud/iceberg': https://pkg.alchemy.run/@distilled.cloud/iceberg/-/4103ffc4ba4e0e970b44ccb368ed6abd09124fc0e3ba3f4117f989703f4ed287.tgz(effect@4.2.0)
+      '@effect/sql-d1': 4.2.1(effect@4.2.0)
+      alchemy: https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1)
+      effect: 4.2.0
+      pathe: 2.0.3
+      picomatch: 4.0.7
+      rolldown: 1.2.16
+      tinyglobby: 0.2.17
+    optionalDependencies:
+      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.4.0)
+    transitivePeerDependencies:
+      - '@effect/sql-libsql'
+      - '@effect/sql-mysql2'
+      - '@effect/sql-pg'
+      - '@types/node'
+      - '@types/pg'
+      - mysql2
+      - pg
+      - proxy-agent
+      - tedious
+      - typescript
 
   '@alchemy.run/convex@https://pkg.alchemy.run/@alchemy.run/convex/pr:4244:b7311a9(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(convex@1.51.2)(effect@4.2.0)':
     dependencies:
@@ -567,6 +1123,12 @@ snapshots:
       effect: 4.2.0
       esbuild: 0.27.0
 
+  '@alchemy.run/docker@https://pkg.alchemy.run/@alchemy.run/docker/-/36decb69bbebcc57464cd79d24a60d5bcd973ee9b05070cf766ac8bf6428cb4f.tgz(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)':
+    dependencies:
+      alchemy: https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1)
+      effect: 4.2.0
+      rolldown: 1.2.16
+
   '@alchemy.run/node-utils@https://pkg.alchemy.run/@alchemy.run/node-utils/-/cff7fb7be9734e229605523b67a089e5e93c9acadd059c5e60dc8bb6cb21edfd.tgz(effect@4.2.0)':
     dependencies:
       chokidar: 5.0.0
@@ -574,6 +1136,14 @@ snapshots:
       rolldown: 1.2.16
 
   '@alchemy.run/sigil@0.1.0-alpha.5': {}
+
+  '@alchemy.run/sql@https://pkg.alchemy.run/@alchemy.run/sql/-/fc4df53c546c8bd5e73819609f85afcbb21b5c95f7c01efffbbba8a7665024c9.tgz(@cloudflare/workers-types@5.20261214.1)(@effect/sql-d1@4.2.1(effect@4.2.0))(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)':
+    dependencies:
+      alchemy: https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1)
+      effect: 4.2.0
+    optionalDependencies:
+      '@cloudflare/workers-types': 5.20261214.1
+      '@effect/sql-d1': 4.2.1(effect@4.2.0)
 
   '@babel/helper-string-parser@7.29.20': {}
 
@@ -588,9 +1158,54 @@ snapshots:
       '@babel/helper-string-parser': 7.29.20
       '@babel/helper-validator-identifier': 7.29.20
 
+  '@cloudflare/unenv-preset@2.16.2(unenv@2.0.0-rc.25)(workerd@1.20261117.1)':
+    dependencies:
+      unenv: 2.0.0-rc.25
+    optionalDependencies:
+      workerd: 1.20261117.1
+
+  '@cloudflare/workerd-darwin-64@1.20261117.1':
+    optional: true
+
+  '@cloudflare/workerd-darwin-arm64@1.20261117.1':
+    optional: true
+
+  '@cloudflare/workerd-linux-64@1.20261117.1':
+    optional: true
+
+  '@cloudflare/workerd-linux-arm64@1.20261117.1':
+    optional: true
+
+  '@cloudflare/workerd-windows-64@1.20261117.1':
+    optional: true
+
+  '@cloudflare/workers-types@5.20261214.1': {}
+
   '@convex-dev/sharded-counter@0.2.4(convex@1.51.2)':
     dependencies:
       convex: 1.51.2
+
+  '@distilled.cloud/acme@https://pkg.alchemy.run/@distilled.cloud/acme/-/9174799ddbd5e3d66262c37d380fc752140e02f92af04e3ecb1ff7db98b1f2fc.tgz(effect@4.2.0)':
+    dependencies:
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
+      effect: 4.2.0
+
+  '@distilled.cloud/aws4signer@https://pkg.alchemy.run/@distilled.cloud/aws4signer/-/89fb7de711f5d128c6c5e8b7476a60bf7e1b1ab2fe3bb79c7b6386e25cf04b3a.tgz(effect@4.2.0)':
+    dependencies:
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
+      effect: 4.2.0
+
+  '@distilled.cloud/aws@https://pkg.alchemy.run/@distilled.cloud/aws/-/33de120fa4e005c0b7740f8cf25413f0fca4161b18a6ae9f2d0cf15c0649efbc.tgz(effect@4.2.0)':
+    dependencies:
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
+      '@distilled.cloud/s3': https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz(effect@4.2.0)
+      effect: 4.2.0
+
+  '@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/9c9471f06c1dba021b7603cefcfbe91f7439f926b0b7da26f830c9edd51330b3.tgz(effect@4.2.0)':
+    dependencies:
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
+      '@distilled.cloud/s3': https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz(effect@4.2.0)
+      effect: 4.2.0
 
   '@distilled.cloud/convex@1.0.0-rc.24(effect@4.2.0)':
     dependencies:
@@ -602,6 +1217,22 @@ snapshots:
       effect: 4.2.0
 
   '@distilled.cloud/core@https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)':
+    dependencies:
+      effect: 4.2.0
+
+  '@distilled.cloud/iceberg@https://pkg.alchemy.run/@distilled.cloud/iceberg/-/4103ffc4ba4e0e970b44ccb368ed6abd09124fc0e3ba3f4117f989703f4ed287.tgz(effect@4.2.0)':
+    dependencies:
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
+      effect: 4.2.0
+
+  '@distilled.cloud/s3@https://pkg.alchemy.run/@distilled.cloud/s3/-/d1f6ab4f7d5956cc9553b87f853abc5089dd9d4ae6c52c7811d1f6643f08b389.tgz(effect@4.2.0)':
+    dependencies:
+      '@distilled.cloud/aws4signer': https://pkg.alchemy.run/@distilled.cloud/aws4signer/-/89fb7de711f5d128c6c5e8b7476a60bf7e1b1ab2fe3bb79c7b6386e25cf04b3a.tgz(effect@4.2.0)
+      '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/ed82c950b419216424f81c481b6cc950b5323cb06e8c877ed2e61666c22964a6.tgz(effect@4.2.0)
+      '@distilled.cloud/upload': https://pkg.alchemy.run/@distilled.cloud/upload/-/eed28170da0d396f63a8de81ca605137ef950595d5784b55d7f94fe746961008.tgz(effect@4.2.0)
+      effect: 4.2.0
+
+  '@distilled.cloud/upload@https://pkg.alchemy.run/@distilled.cloud/upload/-/eed28170da0d396f63a8de81ca605137ef950595d5784b55d7f94fe746961008.tgz(effect@4.2.0)':
     dependencies:
       effect: 4.2.0
 
@@ -623,6 +1254,16 @@ snapshots:
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
+
+  '@effect/sql-d1@4.2.1(effect@4.2.0)':
+    dependencies:
+      '@cloudflare/workers-types': 5.20261214.1
+      effect: 4.2.0
+
+  '@emnapi/runtime@1.11.3':
+    dependencies:
+      tslib: 2.9.1
+    optional: true
 
   '@esbuild/aix-ppc64@0.27.0':
     optional: true
@@ -702,9 +1343,124 @@ snapshots:
   '@esbuild/win32-x64@0.27.0':
     optional: true
 
+  '@img/colour@1.1.0': {}
+
+  '@img/sharp-darwin-arm64@0.35.6':
+    optionalDependencies:
+      '@img/sharp-libvips-darwin-arm64': 1.3.5
+    optional: true
+
+  '@img/sharp-darwin-x64@0.35.6':
+    optionalDependencies:
+      '@img/sharp-libvips-darwin-x64': 1.3.5
+    optional: true
+
+  '@img/sharp-freebsd-wasm32@0.35.6':
+    dependencies:
+      '@img/sharp-wasm32': 0.35.6
+    optional: true
+
+  '@img/sharp-libvips-darwin-arm64@1.3.5':
+    optional: true
+
+  '@img/sharp-libvips-darwin-x64@1.3.5':
+    optional: true
+
+  '@img/sharp-libvips-linux-arm64@1.3.5':
+    optional: true
+
+  '@img/sharp-libvips-linux-arm@1.3.5':
+    optional: true
+
+  '@img/sharp-libvips-linux-ppc64@1.3.5':
+    optional: true
+
+  '@img/sharp-libvips-linux-riscv64@1.3.5':
+    optional: true
+
+  '@img/sharp-libvips-linux-s390x@1.3.5':
+    optional: true
+
+  '@img/sharp-libvips-linux-x64@1.3.5':
+    optional: true
+
+  '@img/sharp-libvips-linuxmusl-arm64@1.3.5':
+    optional: true
+
+  '@img/sharp-libvips-linuxmusl-x64@1.3.5':
+    optional: true
+
+  '@img/sharp-linux-arm64@0.35.6':
+    optionalDependencies:
+      '@img/sharp-libvips-linux-arm64': 1.3.5
+    optional: true
+
+  '@img/sharp-linux-arm@0.35.6':
+    optionalDependencies:
+      '@img/sharp-libvips-linux-arm': 1.3.5
+    optional: true
+
+  '@img/sharp-linux-ppc64@0.35.6':
+    optionalDependencies:
+      '@img/sharp-libvips-linux-ppc64': 1.3.5
+    optional: true
+
+  '@img/sharp-linux-riscv64@0.35.6':
+    optionalDependencies:
+      '@img/sharp-libvips-linux-riscv64': 1.3.5
+    optional: true
+
+  '@img/sharp-linux-s390x@0.35.6':
+    optionalDependencies:
+      '@img/sharp-libvips-linux-s390x': 1.3.5
+    optional: true
+
+  '@img/sharp-linux-x64@0.35.6':
+    optionalDependencies:
+      '@img/sharp-libvips-linux-x64': 1.3.5
+    optional: true
+
+  '@img/sharp-linuxmusl-arm64@0.35.6':
+    optionalDependencies:
+      '@img/sharp-libvips-linuxmusl-arm64': 1.3.5
+    optional: true
+
+  '@img/sharp-linuxmusl-x64@0.35.6':
+    optionalDependencies:
+      '@img/sharp-libvips-linuxmusl-x64': 1.3.5
+    optional: true
+
+  '@img/sharp-wasm32@0.35.6':
+    dependencies:
+      '@emnapi/runtime': 1.11.3
+    optional: true
+
+  '@img/sharp-webcontainers-wasm32@0.35.6':
+    dependencies:
+      '@img/sharp-wasm32': 0.35.6
+    optional: true
+
+  '@img/sharp-win32-arm64@0.35.6':
+    optional: true
+
+  '@img/sharp-win32-ia32@0.35.6':
+    optional: true
+
+  '@img/sharp-win32-x64@0.35.6':
+    optional: true
+
+  '@jridgewell/sourcemap-codec@1.6.0': {}
+
   '@noble/ciphers@2.5.0': {}
 
   '@oxc-project/types@0.156.0': {}
+
+  '@puppeteer/browsers@3.3.3(yauzl@3.4.0)':
+    dependencies:
+      modern-tar: 0.8.7
+      yargs: 18.2.1
+    optionalDependencies:
+      yauzl: 3.4.0
 
   '@redis/bloom@6.4.0(@redis/client@6.4.0)':
     dependencies:
@@ -771,6 +1527,13 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
+  '@samebase/alchemy-kit@0.15.0(@alchemy.run/cloudflare@https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4244:b7311a9(@cloudflare/workers-types@5.20261214.1)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(@types/node@24.19.5)(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)(typescript@5.9.3))(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)':
+    dependencies:
+      alchemy: https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1)
+      effect: 4.2.0
+    optionalDependencies:
+      '@alchemy.run/cloudflare': https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4244:b7311a9(@cloudflare/workers-types@5.20261214.1)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(@types/node@24.19.5)(alchemy@https://pkg.alchemy.run/alchemy/pr:4244:b7311a9(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.4.0))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)(typescript@5.9.3)
+
   '@types/node@24.19.5':
     dependencies:
       undici-types: 7.24.6
@@ -798,11 +1561,25 @@ snapshots:
       - '@types/react'
       - react-devtools-core
 
+  ansi-regex@6.6.0: {}
+
+  ansi-styles@6.2.3: {}
+
+  capnp-es@0.0.17(typescript@5.9.3):
+    optionalDependencies:
+      typescript: 5.9.3
+
   capnweb@0.12.0: {}
 
   chokidar@5.0.0:
     dependencies:
       readdirp: 5.1.1
+
+  cliui@9.0.1:
+    dependencies:
+      string-width: 7.2.0
+      strip-ansi: 7.2.0
+      wrap-ansi: 9.0.2
 
   convex@1.51.2:
     dependencies:
@@ -813,7 +1590,11 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
+  detect-libc@2.1.2: {}
+
   effect@4.2.0: {}
+
+  emoji-regex@10.6.0: {}
 
   esbuild@0.27.0:
     optionalDependencies:
@@ -844,13 +1625,29 @@ snapshots:
       '@esbuild/win32-ia32': 0.27.0
       '@esbuild/win32-x64': 0.27.0
 
+  escalade@3.2.0: {}
+
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
 
   fflate@0.8.4: {}
 
+  get-caller-file@2.0.5: {}
+
+  get-east-asian-width@1.7.0: {}
+
+  magic-string@0.30.21:
+    dependencies:
+      '@jridgewell/sourcemap-codec': 1.6.0
+
+  mime@4.1.2: {}
+
+  modern-tar@0.8.7: {}
+
   pathe@2.0.3: {}
+
+  pend@1.2.0: {}
 
   picomatch@4.0.7: {}
 
@@ -890,10 +1687,63 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.2.16
       '@rolldown/binding-win32-x64-msvc': 1.2.16
 
+  semver@7.8.6: {}
+
+  sharp@0.35.6(@types/node@24.19.5):
+    dependencies:
+      '@img/colour': 1.1.0
+      detect-libc: 2.1.2
+      semver: 7.8.6
+    optionalDependencies:
+      '@img/sharp-darwin-arm64': 0.35.6
+      '@img/sharp-darwin-x64': 0.35.6
+      '@img/sharp-freebsd-wasm32': 0.35.6
+      '@img/sharp-libvips-darwin-arm64': 1.3.5
+      '@img/sharp-libvips-darwin-x64': 1.3.5
+      '@img/sharp-libvips-linux-arm': 1.3.5
+      '@img/sharp-libvips-linux-arm64': 1.3.5
+      '@img/sharp-libvips-linux-ppc64': 1.3.5
+      '@img/sharp-libvips-linux-riscv64': 1.3.5
+      '@img/sharp-libvips-linux-s390x': 1.3.5
+      '@img/sharp-libvips-linux-x64': 1.3.5
+      '@img/sharp-libvips-linuxmusl-arm64': 1.3.5
+      '@img/sharp-libvips-linuxmusl-x64': 1.3.5
+      '@img/sharp-linux-arm': 0.35.6
+      '@img/sharp-linux-arm64': 0.35.6
+      '@img/sharp-linux-ppc64': 0.35.6
+      '@img/sharp-linux-riscv64': 0.35.6
+      '@img/sharp-linux-s390x': 0.35.6
+      '@img/sharp-linux-x64': 0.35.6
+      '@img/sharp-linuxmusl-arm64': 0.35.6
+      '@img/sharp-linuxmusl-x64': 0.35.6
+      '@img/sharp-webcontainers-wasm32': 0.35.6
+      '@img/sharp-win32-arm64': 0.35.6
+      '@img/sharp-win32-ia32': 0.35.6
+      '@img/sharp-win32-x64': 0.35.6
+      '@types/node': 24.19.5
+
+  string-width@7.2.0:
+    dependencies:
+      emoji-regex: 10.6.0
+      get-east-asian-width: 1.7.0
+      strip-ansi: 7.2.0
+
+  string-width@8.3.0:
+    dependencies:
+      get-east-asian-width: 1.7.0
+      strip-ansi: 7.2.0
+
+  strip-ansi@7.2.0:
+    dependencies:
+      ansi-regex: 6.6.0
+
   tinyglobby@0.2.17:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
+
+  tslib@2.9.1:
+    optional: true
 
   typescript@5.9.3: {}
 
@@ -901,6 +1751,41 @@ snapshots:
 
   undici@8.14.1: {}
 
+  unenv@2.0.0-rc.25:
+    dependencies:
+      pathe: 2.0.3
+
+  workerd@1.20261117.1:
+    optionalDependencies:
+      '@cloudflare/workerd-darwin-64': 1.20261117.1
+      '@cloudflare/workerd-darwin-arm64': 1.20261117.1
+      '@cloudflare/workerd-linux-64': 1.20261117.1
+      '@cloudflare/workerd-linux-arm64': 1.20261117.1
+      '@cloudflare/workerd-windows-64': 1.20261117.1
+
+  wrap-ansi@9.0.2:
+    dependencies:
+      ansi-styles: 6.2.3
+      string-width: 7.2.0
+      strip-ansi: 7.2.0
+
   ws@8.23.1: {}
 
+  y18n@5.0.8: {}
+
   yaml@2.9.1: {}
+
+  yargs-parser@22.0.0: {}
+
+  yargs@18.2.1:
+    dependencies:
+      cliui: 9.0.1
+      escalade: 3.2.0
+      get-caller-file: 2.0.5
+      string-width: 8.3.0
+      y18n: 5.0.8
+      yargs-parser: 22.0.0
+
+  yauzl@3.4.0:
+    dependencies:
+      pend: 1.2.0

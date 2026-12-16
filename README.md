@@ -11,7 +11,7 @@ Local clock makes headlines at 2026-12-16T18:49:05.374Z
 
 ## The whole backend in one list
 
-Start with [alchemy.run.ts](./alchemy.run.ts). The stack creates a project and a preview deployment on Convex Cloud, then declares the backend.
+Start with [alchemy.run.ts](./alchemy.run.ts). The stack creates a project and a deployment on Convex Cloud, then declares the backend.
 
 ```ts
 yield* Convex.Functions("Press", {
@@ -37,7 +37,13 @@ The list defines the entire deployed function set. The sample creates its own pr
 
 In the stack, `Publish` names the function the cron should call. Lowercase `publish` pairs that declaration with its Effect implementation through `Convex.serve`. The same pattern applies to the other functions.
 
-## Try it on Convex Cloud
+## GitHub Actions
+
+[The workflow](./.github/workflows/alchemy.yml) calls [Samebase's shared deploy workflow](https://github.com/samebase/samebase/blob/4fc418a21e2a8e40be8ca47b6ca69eb1a7308466/.github/workflows/alchemy-deploy.yml). A push to `main` updates the persistent production deployment. Pull requests from this repository get their own preview projects. Closing one removes its preview project. Forks receive no credentials.
+
+GitHub runs store Alchemy state and run records in a dedicated Cloudflare Worker named `alchemy-convex-example-state`. The app itself runs on Convex. The workflow uses repository secrets `CONVEX_ACCESS_TOKEN` and `CLOUDFLARE_API_TOKEN`, plus the repository variable `CLOUDFLARE_ACCOUNT_ID`.
+
+## Try it in your own Convex project
 
 Use Node.js 24 or newer, pnpm 11 and a Convex team with preview deployments. Set `CONVEX_ACCESS_TOKEN` in your shell to a team access token from the Convex dashboard, or use an Alchemy profile with Convex credentials.
 
@@ -63,7 +69,7 @@ Run `pnpm run deploy` again without changing anything. The plan should report no
 
 ## Clean up
 
-Keep the local `.alchemy/` directory until you finish. It holds the stack state. The following command deletes the sample project, including its editions, and stops the recurring job.
+The commands above use the separate `demo` stage. They leave the GitHub deployment alone. Keep the local `.alchemy/` directory until you finish. It holds the stack state. The following command deletes the sample project, including its editions, and stops the recurring job.
 
 ```sh
 pnpm run destroy
