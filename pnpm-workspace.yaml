@@ -1,0 +1,5 @@
+# The Alchemy PR packages reference each other by tarball URL.
+blockExoticSubdeps: false
+allowBuilds:
+  esbuild: true
+  workerd: false

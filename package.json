@@ -1,0 +1,27 @@
+{
+  "name": "alchemy-convex-example",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "deploy": "alchemy deploy --stage demo",
+    "destroy": "alchemy destroy --stage demo",
+    "typecheck": "tsc --noEmit",
+    "demo": "node demo.ts"
+  },
+  "dependencies": {
+    "@alchemy.run/convex": "https://pkg.alchemy.run/@alchemy.run/convex/pr:4244:b7311a9",
+    "@convex-dev/sharded-counter": "0.2.4",
+    "alchemy": "https://pkg.alchemy.run/alchemy/pr:4244:b7311a9",
+    "convex": "1.51.2",
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@effect/platform-node": "4.2.0",
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3"
+  }
+}
