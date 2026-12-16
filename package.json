@@ -9,8 +9,7 @@
   "scripts": {
     "deploy": "alchemy deploy --stage demo",
     "destroy": "alchemy destroy --stage demo",
-    "typecheck": "tsc --noEmit",
-    "demo": "node demo.ts"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@alchemy.run/convex": "https://pkg.alchemy.run/@alchemy.run/convex/pr:4244:b7311a9",

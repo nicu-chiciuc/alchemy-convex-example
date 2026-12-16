@@ -4,8 +4,8 @@ import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
-import { Read, Submit } from "./api.ts";
-import { Archive, Latest, Save } from "./archive.ts";
+import { editionSize, Read, Submit } from "./api.ts";
+import { Archive, Recent, Save } from "./archive.ts";
 
 const here = { main: import.meta.url };
 export const Headlines = Convex.Table("headlines", Submit.args);
@@ -24,8 +24,12 @@ export const submit = Convex.serve(
   Layer.succeed(
     Submit,
     Effect.fn(function* (entry) {
+      // Only accept submissions that will fit in the next edition.
+      const waiting = yield* Headlines.query().take(editionSize);
+      if (waiting.length === editionSize) return false;
       yield* Headlines.insert(entry);
       yield* Convex.callMutation(Counter.api.public.add, { name: "submitted", count: 1 });
+      return true;
     }),
   ),
   here,
@@ -36,9 +40,13 @@ export const read = Convex.serve(
   Layer.succeed(
     Read,
     Effect.fn(function* () {
+      const waiting = yield* Headlines.query().take(editionSize);
+      const [latest, ...previous] = yield* Archive.run(Recent, {});
       return {
         submitted: yield* Convex.callQuery(Counter.api.public.count, { name: "submitted" }),
-        latest: yield* Archive.run(Latest, {}),
+        pending: waiting.map((row) => row.headline),
+        latest: latest ?? null,
+        previous,
       };
     }),
   ),
@@ -50,7 +58,7 @@ export const publish = Convex.serve(
   Layer.succeed(
     Publish,
     Effect.fn(function* () {
-      const batch = yield* Headlines.query().take(20);
+      const batch = yield* Headlines.query().take(editionSize);
       if (batch.length === 0) return;
 
       // Saving the edition and removing its headlines commit together.

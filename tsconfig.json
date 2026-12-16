@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src/**/*", "alchemy.run.ts", "demo.ts"]
+  "include": ["src/**/*", "alchemy.run.ts"]
 }

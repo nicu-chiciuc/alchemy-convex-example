@@ -3,7 +3,7 @@ import * as Convex from "@alchemy.run/convex";
 import { withRunRecord } from "@samebase/alchemy-kit/run-record";
 import * as Alchemy from "alchemy";
 import * as RemovalPolicy from "alchemy/RemovalPolicy";
-import * as Duration from "effect/Duration";
+import * as Cron from "effect/Cron";
 import * as Effect from "effect/Effect";
 import { Archive } from "./src/archive.ts";
 import { http } from "./src/http.ts";
@@ -38,7 +38,7 @@ export default Alchemy.Stack(
       schema: [Headlines],
       functions: [submit, read, publish, printEdition],
       components: [Archive, Counter],
-      crons: [Convex.cronJob("Publish an edition", Duration.minutes(1), Publish)],
+      crons: [Convex.cronJob("Publish an edition", Cron.parseUnsafe("* * * * *"), Publish)],
       http,
     });
 

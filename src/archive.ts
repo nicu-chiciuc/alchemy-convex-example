@@ -1,7 +1,6 @@
 import * as Convex from "@alchemy.run/convex/Server";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { Edition } from "./api.ts";
 
@@ -11,9 +10,9 @@ export class Save extends Convex.Mutation<Save>()("editions:save", {
   args: Edition,
 }) {}
 
-export class Latest extends Convex.Query<Latest>()("editions:latest", {
+export class Recent extends Convex.Query<Recent>()("editions:recent", {
   args: Schema.Struct({}),
-  returns: Schema.NullOr(Edition),
+  returns: Schema.Array(Edition),
 }) {}
 
 const here = { main: import.meta.url };
@@ -24,15 +23,13 @@ export const save = Convex.serve(
   here,
 );
 
-export const latest = Convex.serve(
-  Latest,
+export const recent = Convex.serve(
+  Recent,
   Layer.succeed(
-    Latest,
+    Recent,
     Effect.fn(function* () {
-      const row = yield* Editions.query((q) => q.order("desc")).first;
-      if (Option.isNone(row)) return null;
-      const { publishedAt, headlines } = row.value;
-      return { publishedAt, headlines };
+      const rows = yield* Editions.query((q) => q.order("desc")).take(5);
+      return rows.map(({ publishedAt, headlines }) => ({ publishedAt, headlines }));
     }),
   ),
   here,
@@ -40,5 +37,5 @@ export const latest = Convex.serve(
 
 export const Archive = Convex.Component("archive", {
   schema: [Editions],
-  functions: [save, latest],
+  functions: [save, recent],
 });

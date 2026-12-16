@@ -1,15 +1,10 @@
 # Minute Press
 
-[Read the latest edition](https://hardy-cormorant-436.convex.site/) · [View deployment runs](https://github.com/nicu-chiciuc/alchemy-convex-example/actions/workflows/alchemy.yml)
+[Open Minute Press](https://hardy-cormorant-436.convex.site/) · [View deployment runs](https://github.com/nicu-chiciuc/alchemy-convex-example/actions/workflows/alchemy.yml)
 
-A tiny newspaper built with Convex, Effect and Alchemy. Submit a headline from your terminal. Once a minute a scheduled mutation publishes the next edition, and a live query tells your terminal when to fetch it.
+A tiny community newspaper built with Convex, Effect and Alchemy. [Write a headline](https://hardy-cormorant-436.convex.site/), real or imagined, and click **Add headline**. Everyone can see it in **Coming up**. At the start of the next minute the queue becomes the front page, even if you’re the only contributor.
 
-```text
-Minute Press
-2026-12-16T18:50:04.559Z
-
-Local clock makes headlines at 2026-12-16T18:49:05.374Z
-```
+Keep the page open to watch your headline go live. Expand an earlier edition to read it again. All submissions are public, so leave out personal information.
 
 ## The whole backend in one list
 
@@ -21,7 +16,7 @@ yield* Convex.Functions("Press", {
   schema: [Headlines],
   functions: [submit, read, publish, printEdition],
   components: [Archive, Counter],
-  crons: [Convex.cronJob("Publish an edition", Duration.minutes(1), Publish)],
+  crons: [Convex.cronJob("Publish an edition", Cron.parseUnsafe("* * * * *"), Publish)],
   http,
 });
 ```
@@ -32,10 +27,10 @@ The list defines the entire deployed function set. The sample creates its own pr
 
 ## Follow one headline
 
-1. [The client](./demo.ts) submits a headline using the path and types from the [shared declarations](./src/api.ts). It subscribes to `press:read` for updates.
-2. [The submit mutation](./src/press.ts) saves the headline and increments a counter from [@convex-dev/sharded-counter](https://www.npmjs.com/package/@convex-dev/sharded-counter). The count includes submissions still in the queue.
-3. Once a minute, Convex runs the internal [publish mutation](./src/press.ts). It takes the oldest 20 submissions, saves an edition in the [local archive component](./src/archive.ts) and removes those submissions in one transaction. An empty queue leaves the last edition intact.
-4. Open the [front page](./src/http.ts) at `/` to read the latest edition as HTML. The terminal client subscribes to the same query and requests `/latest.txt`, which runs a [Node.js action](./src/print.ts) to format it and compute a SHA-256 ETag. Until the first edition is published, the route returns HTTP 404.
+1. [The browser page](./src/page.ts) uses the Convex browser client to submit a headline and subscribe to the live queue and editions. It uses the function paths from the [shared declarations](./src/api.ts).
+2. [The submit mutation](./src/press.ts) saves the headline and increments a counter from [@convex-dev/sharded-counter](https://www.npmjs.com/package/@convex-dev/sharded-counter). Each edition has room for 20 headlines.
+3. At the start of each minute, the internal [publish mutation](./src/press.ts) saves the queue in the [archive component](./src/archive.ts) and clears it in one transaction. An empty minute leaves the last edition intact.
+4. The live query updates everyone’s front page and shows the previous four editions. The optional [plain text edition](./src/http.ts) at `/latest.txt` uses a [Node.js action](./src/print.ts) to format the text and compute its SHA-256 ETag.
 
 In the stack, `Publish` names the function the cron should call. Lowercase `publish` pairs that declaration with its Effect implementation through `Convex.serve`. The same pattern applies to the other functions.
 
@@ -65,13 +60,7 @@ pnpm typecheck
 pnpm run deploy
 ```
 
-Pass the stack's two outputs to the demo in order, replacing these example URLs with your own.
-
-```sh
-pnpm demo https://example.convex.cloud https://example.convex.site
-```
-
-The demo waits up to 90 seconds for its headline. Run it in two terminals before the next tick to see both headlines in the same edition. Open the site URL directly in your browser to read the front page.
+Open the stack’s `siteUrl` in a browser. Open it in a second tab to see submissions arrive live. The page loads the pinned Convex browser client from jsDelivr and checks its integrity. There is no separate frontend build.
 
 Run `pnpm run deploy` again without changing anything. The plan should report no changes.
 
