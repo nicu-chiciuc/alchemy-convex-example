@@ -1,5 +1,7 @@
 # Minute Press
 
+[Read the latest edition](https://hardy-cormorant-436.convex.site/latest.txt) · [View deployment runs](https://github.com/nicu-chiciuc/alchemy-convex-example/actions/workflows/alchemy.yml)
+
 A tiny newspaper built with Convex, Effect and Alchemy. Submit a headline from your terminal. Once a minute a scheduled mutation publishes the next edition, and a live query tells your terminal when to fetch it.
 
 ```text
@@ -42,6 +44,12 @@ In the stack, `Publish` names the function the cron should call. Lowercase `publ
 [The workflow](./.github/workflows/alchemy.yml) calls [Samebase's shared deploy workflow](https://github.com/samebase/samebase/blob/4fc418a21e2a8e40be8ca47b6ca69eb1a7308466/.github/workflows/alchemy-deploy.yml). A push to `main` updates the persistent production deployment. Pull requests from this repository get their own preview projects. Closing one removes its preview project. Forks receive no credentials.
 
 GitHub runs store Alchemy state and run records in a dedicated Cloudflare Worker named `alchemy-convex-example-state`. The app itself runs on Convex. The workflow uses repository secrets `CONVEX_ACCESS_TOKEN` and `CLOUDFLARE_API_TOKEN`, plus the repository variable `CLOUDFLARE_ACCOUNT_ID`.
+
+To set up Actions in a fork, choose your own Worker name in [alchemy.run.ts](./alchemy.run.ts). With the Cloudflare variables set in your shell, bootstrap that store once before the first workflow run. Use the same name in both places.
+
+```sh
+pnpm exec alchemy state bootstrap --backend cloudflare --name your-worker-name
+```
 
 ## Try it in your own Convex project
 
