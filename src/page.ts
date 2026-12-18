@@ -1,4 +1,6 @@
-import { editionSize, Read, Submit } from "./api.ts";
+import { editionSize } from "./edition.ts";
+import { Read } from "./read.ts";
+import { Submit } from "./submit.ts";
 
 // Serve the page directly from Convex. Only the public deployment URL and
 // declaration paths go into the script. Headlines arrive via the live query.

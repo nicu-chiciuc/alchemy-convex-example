@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as HttpRouter from "effect/http/HttpRouter";
 import * as Response from "effect/http/HttpServerResponse";
 import * as Layer from "effect/Layer";
-import { PrintEdition } from "./api.ts";
+import { PrintEdition } from "./print.ts";
 import { frontPage } from "./page.ts";
 
 const home = HttpRouter.add(
