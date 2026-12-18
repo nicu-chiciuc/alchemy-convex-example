@@ -1,8 +1,8 @@
 # Minute Press
 
-[Open Minute Press](https://hardy-cormorant-436.convex.site/) · [View deployment runs](https://github.com/nicu-chiciuc/alchemy-convex-example/actions/workflows/alchemy.yml)
+[Open Minute Press](https://minute-press.pfp.workers.dev/) · [View deployment runs](https://github.com/nicu-chiciuc/alchemy-convex-example/actions/workflows/alchemy.yml)
 
-A tiny community newspaper built with Convex, Effect and Alchemy. [Write a headline](https://hardy-cormorant-436.convex.site/), real or imagined, and click **Add headline**. Everyone can see it in **Coming up**. At the start of the next minute the queue becomes the front page, even if you’re the only contributor.
+A tiny community newspaper built with Convex, Effect and Alchemy. [Write a headline](https://minute-press.pfp.workers.dev/), real or imagined, and click **Add headline**. Everyone can see it in **Coming up**. At the start of the next minute the queue becomes the front page, even if you’re the only contributor.
 
 Keep the page open to watch your headline go live. Expand an earlier edition to read it again. All submissions are public, so leave out personal information.
 

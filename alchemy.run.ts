@@ -36,6 +36,8 @@ export default Alchemy.Stack(
     });
 
     const site = yield* Cloudflare.Website.Vite("Website", {
+      // Production answers at minute-press.<subdomain>.workers.dev. Other stages get generated names.
+      ...(production ? { name: "minute-press" } : {}),
       rootDir: "web",
       env: {
         VITE_CONVEX_URL: deployment.url,
