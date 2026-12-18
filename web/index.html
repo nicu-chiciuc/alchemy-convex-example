@@ -19,37 +19,7 @@
     </h1>
     <a href="https://github.com/nicu-chiciuc/alchemy-convex-example">Source ↗</a>
   </header>
-  <main>
-    <section class="desk">
-      <div class="row">
-        <label for="headline">Write a headline</label>
-        <span>Next edition in <span id="timer">–:––</span></span>
-      </div>
-      <p>Share one line of news, real or imagined. Every minute, everyone’s headlines go on the front page. All submissions are public.</p>
-      <form>
-        <input id="headline" required maxlength="120" placeholder="Local cat elected mayor in landslide" autocomplete="off">
-        <button disabled>Add headline →</button>
-      </form>
-      <p id="notice" role="status">Connecting to the press…</p>
-      <div class="queue">
-        <div class="label">Coming up <span id="count"></span></div>
-        <ol id="pending"></ol>
-        <p id="empty" hidden>Be the first to write for the next edition.</p>
-      </div>
-    </section>
-    <section>
-      <div class="row">
-        <h2 class="label">Latest edition</h2>
-        <time id="date"></time>
-      </div>
-      <ol id="stories"></ol>
-    </section>
-    <section id="past" hidden>
-      <h2 class="label">Previous editions</h2>
-      <div id="archive"></div>
-    </section>
-  </main>
-  <footer><span id="total"></span><a id="plain" hidden>Plain text ↗</a></footer>
+  <div id="app"></div>
   <script type="module" src="/main.ts"></script>
 </body>
 </html>

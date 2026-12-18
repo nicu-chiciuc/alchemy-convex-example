@@ -8,7 +8,7 @@ Keep the page open to watch your headline go live. Expand an earlier edition to 
 
 ## The stack
 
-Start with [alchemy.run.ts](./alchemy.run.ts). The stack creates a project and a deployment on Convex Cloud. A Cloudflare Worker serves the page, and Convex runs the backend.
+Start with [alchemy.run.ts](./alchemy.run.ts). The stack creates a project and a deployment on Convex Cloud. A Cloudflare Worker serves the page, built with Effect UI, and Convex runs the backend.
 
 ```ts
 const site = yield* Cloudflare.Website.Vite("Website", {
@@ -35,7 +35,7 @@ This example uses [Alchemy PR #4244](https://github.com/alchemy-run/alchemy/pull
 
 ## Follow one headline
 
-1. [The browser page](./web/main.ts) uses the Convex browser client to submit a headline and subscribe to the live queue and editions. `Convex.api` types the calls from the same `functions` list, with no generated code.
+1. [The browser page](./web/Press.ts) is an [Effect UI](https://ui.effect.website) component. A Subscription follows the live front page, and a Command submits a headline. [main.ts](./web/main.ts) connects them to Convex through the Convex browser client, and `Convex.api` types the calls from the same `functions` list, with no generated code.
 2. [The submit mutation](./src/submit.ts) saves the headline and increments a counter from [@convex-dev/sharded-counter](https://www.npmjs.com/package/@convex-dev/sharded-counter). Each edition has room for 20 headlines.
 3. At the start of each minute, the internal [publish mutation](./src/publish.ts) saves the queue in the [archive component](./src/archive/archive.ts) and clears it in one transaction. An empty minute leaves the last edition intact.
 4. The [live query](./src/read.ts) updates everyone’s front page and shows the previous four editions. The optional [plain text edition](./src/http.ts) at `/latest.txt` uses a [Node.js action](./src/print.node.ts) to format the text and compute its SHA-256 ETag.

@@ -12,7 +12,7 @@ header a, footer, .label, time, summary { font: 14px/1.5 ui-monospace, monospace
 .desk { margin: 24px 0 34px; padding: clamp(16px, 4vw, 30px); background: var(--blue); color: white }
 label { font-weight: bold; font-size: 1.3rem }
 .desk p { margin-top: 8px }
-#timer { color: var(--accent); font: bold 1.25rem monospace }
+.timer { color: var(--accent); font: bold 1.25rem monospace }
 form { margin-top: 18px; gap: 8px }
 input, button { font: inherit; border: 0; padding: 14px; color: var(--ink); border-radius: 3px }
 input { flex: 1; min-width: 0; width: 100% }
@@ -20,13 +20,13 @@ button { background: var(--accent); font-weight: bold; cursor: pointer }
 button:disabled { opacity: .65; cursor: default }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
 form :focus-visible { outline-color: white }
-#notice { font-size: .95rem; color: var(--accent) }
+.notice { font-size: .95rem; color: var(--accent) }
 .queue { border-top: 1px solid #ffffff66; padding-top: 14px; margin-top: 20px }
 ol { padding-left: 1.5em }
 li { overflow-wrap: anywhere; margin-top: 8px }
-#stories { list-style: none; padding: 0; margin: 20px 0 32px }
-#stories li { font: bold clamp(1.65rem, 5vw, 2.8rem)/1.12 Georgia, serif; letter-spacing: -.035em; text-wrap: balance }
-#stories li + li, details { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 16px }
+.stories { list-style: none; padding: 0; margin: 20px 0 32px }
+.stories li { font: bold clamp(1.65rem, 5vw, 2.8rem)/1.12 Georgia, serif; letter-spacing: -.035em; text-wrap: balance }
+.stories li + li, details { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 16px }
 summary { cursor: pointer; color: var(--blue) }
 footer { border-top: 2px solid; margin: 32px 0; padding-top: 12px }
 @media (max-width: 570px) {
