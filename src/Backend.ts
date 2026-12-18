@@ -1,0 +1,26 @@
+import * as Convex from "@alchemy.run/convex";
+import * as Cron from "effect/Cron";
+import * as Layer from "effect/Layer";
+import { Archive } from "./archive/archive.ts";
+import { Counter } from "./counter.ts";
+import { Headlines } from "./headlines.ts";
+import { http } from "./http.ts";
+import { PrintEdition } from "./print.ts";
+import { PrintEditionLive } from "./print.node.ts";
+import { Publish, PublishLive } from "./publish.ts";
+import { Read, ReadLive } from "./read.ts";
+import { Submit, SubmitLive } from "./submit.ts";
+
+// The whole backend. A push replaces all functions, so this list is every deployed function.
+export default Convex.Server(
+  "Press",
+  {
+    main: import.meta.url,
+    functions: [Submit, Read, Publish, PrintEdition],
+    schema: [Headlines],
+    components: [Archive, Counter],
+    crons: [Convex.cronJob("Publish an edition", Cron.parseUnsafe("* * * * *"), Publish)],
+    http,
+  },
+  Layer.mergeAll(SubmitLive, ReadLive, PublishLive, PrintEditionLive),
+);

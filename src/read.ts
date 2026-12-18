@@ -19,21 +19,17 @@ export class Read extends Convex.Query<Read>()("press:read", {
   }),
 }) {}
 
-export const read = Convex.serve(
+export const ReadLive = Layer.succeed(
   Read,
-  { main: import.meta.url },
-  Layer.succeed(
-    Read,
-    Effect.fn(function* () {
-      const waiting = yield* Headlines.query().take(editionSize);
-      const [latest, ...previous] = yield* Archive.run(Recent, {});
-      return {
-        capacity: editionSize,
-        submitted: yield* Convex.callQuery(Counter.api.public.count, { name: "submitted" }),
-        pending: waiting.map((row) => row.headline),
-        latest: latest ?? null,
-        previous,
-      };
-    }),
-  ),
+  Effect.fn(function* () {
+    const waiting = yield* Headlines.query().take(editionSize);
+    const [latest, ...previous] = yield* Archive.run(Recent, {});
+    return {
+      capacity: editionSize,
+      submitted: yield* Convex.callQuery(Counter.api.public.count, { name: "submitted" }),
+      pending: waiting.map((row) => row.headline),
+      latest: latest ?? null,
+      previous,
+    };
+  }),
 );
