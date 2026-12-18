@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       '@alchemy.run/convex':
-        specifier: https://pkg.alchemy.run/@alchemy.run/convex/pr:4616:d6f69a8
-        version: https://pkg.alchemy.run/@alchemy.run/convex/pr:4616:d6f69a8(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(convex@1.51.2)(effect@4.2.1)
+        specifier: https://pkg.alchemy.run/@alchemy.run/convex/pr:4616:7a95353
+        version: https://pkg.alchemy.run/@alchemy.run/convex/pr:4616:7a95353(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(convex@1.51.2)(effect@4.2.1)
       '@convex-dev/sharded-counter':
         specifier: 0.2.4
         version: 0.2.4(convex@1.51.2)
       alchemy:
-        specifier: https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8
-        version: https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1)
+        specifier: https://pkg.alchemy.run/alchemy/pr:4616:7a95353
+        version: https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1)
       convex:
         specifier: 1.51.2
         version: 1.51.2
@@ -25,11 +25,11 @@ importers:
         version: 4.2.1
     devDependencies:
       '@alchemy.run/cloudflare':
-        specifier: https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4616:d6f69a8
-        version: https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@cloudflare/workers-types@5.20261214.1)(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))
+        specifier: https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4616:7a95353
+        version: https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@cloudflare/workers-types@5.20261214.1)(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))
       '@alchemy.run/frontend-frameworks':
-        specifier: https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8
-        version: https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))
+        specifier: https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353
+        version: https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))
       '@effect/platform-node':
         specifier: 4.2.1
         version: 4.2.1(effect@4.2.1)(redis@6.4.0)
@@ -45,15 +45,15 @@ importers:
 
 packages:
 
-  '@alchemy.run/acme@https://pkg.alchemy.run/@alchemy.run/acme/-/efb83dd9f892e41108ce8124ec142cd3482a49b4360b49f4161cee61b8e09929.tgz':
-    resolution: {integrity: sha512-GeuIYorua2AOvo51I1lZcZGy12K0hnFEPdGLGHYn2yzwIwwNOmY7vKX2UGBMIq9AzyjaMdkZDwu71UvvOaloBA==, tarball: https://pkg.alchemy.run/@alchemy.run/acme/-/efb83dd9f892e41108ce8124ec142cd3482a49b4360b49f4161cee61b8e09929.tgz}
+  '@alchemy.run/acme@https://pkg.alchemy.run/@alchemy.run/acme/-/9395f2e2236fcb6676d26548b9f0cab4960f54d009fbb01c2b3b6c734aa6ff61.tgz':
+    resolution: {integrity: sha512-n+yp63NUmHivddODz0SGQlS879wtCPN9EoCggEhh7WO5XIAVtmueE3t/I8FuP36uUHEqvH411i1yx5MQi2sszg==, tarball: https://pkg.alchemy.run/@alchemy.run/acme/-/9395f2e2236fcb6676d26548b9f0cab4960f54d009fbb01c2b3b6c734aa6ff61.tgz}
     version: 2.0.0-beta.88
     peerDependencies:
-      alchemy: https://pkg.alchemy.run/alchemy/-/266eac627db11a50df98ed9e748c4b8abb277846f09e40a9810c1f086d7c46a1.tgz
+      alchemy: https://pkg.alchemy.run/alchemy/-/a2c724fc95fcafbcc22e91494e4f47a8ede4faf5640ca88e1f462efa298095ae.tgz
       effect: ~4.2.0
 
-  '@alchemy.run/cloudflare-runtime@https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/6b8ddbb01792318a5e64b5f810f199aff326203072dcc441ad7ba7ae0151ebb1.tgz':
-    resolution: {integrity: sha512-r6+6a3moijRuXs4SH9XdhN21JkDOGwycZ5dke3LXzkqxjP3MWJqJY4W6wbJcQh53KBAmZYjAbHpEUvLFNt3rYA==, tarball: https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/6b8ddbb01792318a5e64b5f810f199aff326203072dcc441ad7ba7ae0151ebb1.tgz}
+  '@alchemy.run/cloudflare-runtime@https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/4b5d943db0a9753a6b32f0b6f583b7871148596877817aff6f63de7ced1ec90f.tgz':
+    resolution: {integrity: sha512-Zwt6o0lUNzxsOdtt6G6MDgw1Jv2Tsc1kgPoVU7+wMtDb152fFwIFXuI6u7r2WgHQ1JJSwvJRN6i66ei09kVe1A==, tarball: https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/4b5d943db0a9753a6b32f0b6f583b7871148596877817aff6f63de7ced1ec90f.tgz}
     version: 2.0.0-beta.88
     peerDependencies:
       '@distilled.cloud/cloudflare': https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/d719d7fe024cfe91f4a76f89cd351e56740ae2ddf4003781fe1ddc8168af05bd.tgz
@@ -72,15 +72,15 @@ packages:
       vite:
         optional: true
 
-  '@alchemy.run/cloudflare@https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4616:d6f69a8':
-    resolution: {integrity: sha512-SG1yl02vqYyVDbZ/zW+UkhPsdHoP847Uv8ltIwJX6fXB9U2yhBH+NDfpA9GZYVyArQB6SdLQ98H/CF2hngxkMQ==, tarball: https://pkg.alchemy.run/@alchemy.run/cloudflare/-/4f18e86e10800c556e7657f63e97b57d34ea419bbdb2ec280f754a2108e515ed.tgz}
+  '@alchemy.run/cloudflare@https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4616:7a95353':
+    resolution: {integrity: sha512-SITRTsdQdy00FpsC0ZX/0XEC32AWe+4iB8lLQ4S/GYKiTwnQ4XKm/sbfWqoOE7ug61bxs7wJtpDBYVWiMZyCKw==, tarball: https://pkg.alchemy.run/@alchemy.run/cloudflare/-/88176f0da76124535ffb558809d2ba549fbb37a8359be66a96009ecd27aca0b9.tgz}
     version: 2.0.0-beta.88
     peerDependencies:
-      '@alchemy.run/frontend-frameworks': https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/-/fa4cb9c07b88a3293a5d7bc4f90f16b926519724bebb1f538cb5a644b9811752.tgz
+      '@alchemy.run/frontend-frameworks': https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/-/c250dfd2de860ffa8a16bf2df5d86eccc265177989bcb3ef3d150e49b68e8d3a.tgz
       '@cloudflare/workers-types': ^5.0.0
       '@effect/platform-bun': ~4.2.0
       '@effect/platform-node': ~4.2.0
-      alchemy: https://pkg.alchemy.run/alchemy/-/266eac627db11a50df98ed9e748c4b8abb277846f09e40a9810c1f086d7c46a1.tgz
+      alchemy: https://pkg.alchemy.run/alchemy/-/a2c724fc95fcafbcc22e91494e4f47a8ede4faf5640ca88e1f462efa298095ae.tgz
       effect: ~4.2.0
       vite: ^7.0.0 || ^8.0.0
     peerDependenciesMeta:
@@ -93,14 +93,14 @@ packages:
       vite:
         optional: true
 
-  '@alchemy.run/convex@https://pkg.alchemy.run/@alchemy.run/convex/pr:4616:d6f69a8':
-    resolution: {integrity: sha512-R41zMv0mGNR7cRnuxfXY5IIrhcUHCxJvN9+rIo/aZ2X+9Isb8W9ILbv1fsjku3rKhqsRM+2RwyfsBKaIX/ioWQ==, tarball: https://pkg.alchemy.run/@alchemy.run/convex/-/d80667ec8986ea00cef9f240810abfaf2c8d6ea53fe0fd6516b82c63207673dd.tgz}
+  '@alchemy.run/convex@https://pkg.alchemy.run/@alchemy.run/convex/pr:4616:7a95353':
+    resolution: {integrity: sha512-vJPt/2KHUzr6J1wabnFNQ49BUY85tC7b7vQk11LwxU7c0bwDVNyPuUlFtNH9Zyo62yOerJOi5K/XH+kg/28gcQ==, tarball: https://pkg.alchemy.run/@alchemy.run/convex/-/79f7b90bb7e6b881e5174e91b004a209a0776224c302db2c729496a963f6bd60.tgz}
     version: 2.0.0-beta.88
     peerDependencies:
-      '@alchemy.run/aws': https://pkg.alchemy.run/@alchemy.run/aws/-/fa6a9f513d5387e793e0dc80f79949478349118547e82f090aba2b9ccf279460.tgz
-      '@alchemy.run/docker': https://pkg.alchemy.run/@alchemy.run/docker/-/ffa5f6afd92edadf7b9a05ffb07b7aa74f53cff0116e1fb13359fe26393367dc.tgz
+      '@alchemy.run/aws': https://pkg.alchemy.run/@alchemy.run/aws/-/03134f5c184acb2790eaed0b3ebbc862f35d721f2b81a8081f070c28601e30f4.tgz
+      '@alchemy.run/docker': https://pkg.alchemy.run/@alchemy.run/docker/-/3d5efc2d0e2e2269c45198ab1ff655b0fa9468e97a4228d0f1b4bad520e9c7e2.tgz
       '@distilled.cloud/aws': https://pkg.alchemy.run/@distilled.cloud/aws/-/c3354f39ef47d0af7bc890679d762cf09fd1ef6169ba7920668c764015f79697.tgz
-      alchemy: https://pkg.alchemy.run/alchemy/-/266eac627db11a50df98ed9e748c4b8abb277846f09e40a9810c1f086d7c46a1.tgz
+      alchemy: https://pkg.alchemy.run/alchemy/-/a2c724fc95fcafbcc22e91494e4f47a8ede4faf5640ca88e1f462efa298095ae.tgz
       convex: ^1.51.2
       effect: ~4.2.0
     peerDependenciesMeta:
@@ -111,19 +111,19 @@ packages:
       '@distilled.cloud/aws':
         optional: true
 
-  '@alchemy.run/docker@https://pkg.alchemy.run/@alchemy.run/docker/-/ffa5f6afd92edadf7b9a05ffb07b7aa74f53cff0116e1fb13359fe26393367dc.tgz':
-    resolution: {integrity: sha512-ZSCHGjOrXzvg0ioARBmpuzBugpiTAmWE8NyOxxW4rJNjfesau0xN9BtdCcl33uPvFpFLfYzlAY+7er+6VMCsVA==, tarball: https://pkg.alchemy.run/@alchemy.run/docker/-/ffa5f6afd92edadf7b9a05ffb07b7aa74f53cff0116e1fb13359fe26393367dc.tgz}
+  '@alchemy.run/docker@https://pkg.alchemy.run/@alchemy.run/docker/-/3d5efc2d0e2e2269c45198ab1ff655b0fa9468e97a4228d0f1b4bad520e9c7e2.tgz':
+    resolution: {integrity: sha512-qbbTcYNJptsgMA+fvdSzyYnbJQLICuGAZlf2d0y5n5CMNFjFf5nS68UyphHrDUZoplh6LOIm3TB6WUzmMsTkFw==, tarball: https://pkg.alchemy.run/@alchemy.run/docker/-/3d5efc2d0e2e2269c45198ab1ff655b0fa9468e97a4228d0f1b4bad520e9c7e2.tgz}
     version: 2.0.0-beta.88
     peerDependencies:
       '@effect/platform-bun': ~4.2.0
-      alchemy: https://pkg.alchemy.run/alchemy/-/266eac627db11a50df98ed9e748c4b8abb277846f09e40a9810c1f086d7c46a1.tgz
+      alchemy: https://pkg.alchemy.run/alchemy/-/a2c724fc95fcafbcc22e91494e4f47a8ede4faf5640ca88e1f462efa298095ae.tgz
       effect: ~4.2.0
     peerDependenciesMeta:
       '@effect/platform-bun':
         optional: true
 
-  '@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8':
-    resolution: {integrity: sha512-ba1adtvjS0Q32j2YD8QUCKyrsmt4AfeSK+FtWV1nZzZN08vUhXaizSi2ujiDq08erQrYhRklMOMHeGijkpBIpw==, tarball: https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/-/fa4cb9c07b88a3293a5d7bc4f90f16b926519724bebb1f538cb5a644b9811752.tgz}
+  '@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353':
+    resolution: {integrity: sha512-yE9+Y1CxaRjMD5T1/3MAWcf+8e/u/Nf6wSweBbrmtv7+OEmRv1BuLAxkJOGnEmtgxciKKzguxiP8GJ1DmZ8FOA==, tarball: https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/-/c250dfd2de860ffa8a16bf2df5d86eccc265177989bcb3ef3d150e49b68e8d3a.tgz}
     version: 2.0.0-beta.88
     peerDependencies:
       '@effect/platform-bun': ~4.2.0
@@ -192,8 +192,8 @@ packages:
       react-devtools-core:
         optional: true
 
-  '@alchemy.run/sql@https://pkg.alchemy.run/@alchemy.run/sql/-/2d0d0f225089b7190b6af2f32ff8391fc6e8789382d2ce0559de49e9a4cb920d.tgz':
-    resolution: {integrity: sha512-Gi7j5F2lToPbk++GkX2wQkM9Wo6Xsyl+rmkuKw8bgYDfhDoDzj9Po6jVjEf0TGjok2kXSuXjx62+LUOObYnmFQ==, tarball: https://pkg.alchemy.run/@alchemy.run/sql/-/2d0d0f225089b7190b6af2f32ff8391fc6e8789382d2ce0559de49e9a4cb920d.tgz}
+  '@alchemy.run/sql@https://pkg.alchemy.run/@alchemy.run/sql/-/efd8a6594eed61a4589273edc2369f43537ded1c4c5a8f752f7b1cebf8b10218.tgz':
+    resolution: {integrity: sha512-t63qYKhM0M8jY9/Zi3CC35MElgkUkoEqjhIk4fhER+pjuj1RpzdDWSgBVzEOGAtXX8hdC1+4OtPId3q2bMGCRA==, tarball: https://pkg.alchemy.run/@alchemy.run/sql/-/efd8a6594eed61a4589273edc2369f43537ded1c4c5a8f752f7b1cebf8b10218.tgz}
     version: 2.0.0-beta.88
     peerDependencies:
       '@cloudflare/workers-types': ^5.0.0
@@ -202,7 +202,7 @@ packages:
       '@effect/sql-mysql2': ~4.2.0
       '@effect/sql-pg': ~4.2.0
       '@types/pg': ^8.20.0
-      alchemy: https://pkg.alchemy.run/alchemy/-/266eac627db11a50df98ed9e748c4b8abb277846f09e40a9810c1f086d7c46a1.tgz
+      alchemy: https://pkg.alchemy.run/alchemy/-/a2c724fc95fcafbcc22e91494e4f47a8ede4faf5640ca88e1f462efa298095ae.tgz
       effect: ~4.2.0
       mysql2: ^3.24.2
       pg: ^8.22.0
@@ -1112,12 +1112,12 @@ packages:
   '@types/ws@8.18.2':
     resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
 
-  alchemy@https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8:
-    resolution: {integrity: sha512-krEyQj4Hs4w3WxDayXo9uXWXfK318xWRR12ALyz3yDlKdGiC6qnSJaAnloDO/Ya226wd13FYynrio28W4wHr9w==, tarball: https://pkg.alchemy.run/alchemy/-/266eac627db11a50df98ed9e748c4b8abb277846f09e40a9810c1f086d7c46a1.tgz}
+  alchemy@https://pkg.alchemy.run/alchemy/pr:4616:7a95353:
+    resolution: {integrity: sha512-tzAXPFGJ7U3mm1gylKUmfjdC47PWgmWhpuaZKyNt6DgCxBDWFmm/bMc2HMXMr9tbbw782weY1c8KA0+PNT6bRg==, tarball: https://pkg.alchemy.run/alchemy/-/a2c724fc95fcafbcc22e91494e4f47a8ede4faf5640ca88e1f462efa298095ae.tgz}
     version: 2.0.0-beta.88
     hasBin: true
     peerDependencies:
-      '@alchemy.run/frontend-frameworks': https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/-/fa4cb9c07b88a3293a5d7bc4f90f16b926519724bebb1f538cb5a644b9811752.tgz
+      '@alchemy.run/frontend-frameworks': https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/-/c250dfd2de860ffa8a16bf2df5d86eccc265177989bcb3ef3d150e49b68e8d3a.tgz
       '@effect/platform-bun': ~4.2.0
       '@effect/platform-node': ~4.2.0
       effect: ~4.2.0
@@ -1506,13 +1506,13 @@ packages:
 
 snapshots:
 
-  '@alchemy.run/acme@https://pkg.alchemy.run/@alchemy.run/acme/-/efb83dd9f892e41108ce8124ec142cd3482a49b4360b49f4161cee61b8e09929.tgz(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)':
+  '@alchemy.run/acme@https://pkg.alchemy.run/@alchemy.run/acme/-/9395f2e2236fcb6676d26548b9f0cab4960f54d009fbb01c2b3b6c734aa6ff61.tgz(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)':
     dependencies:
       '@distilled.cloud/acme': https://pkg.alchemy.run/@distilled.cloud/acme/-/bede180f7dab4e9e41da9a8eb51b8644e21fd4209bb2fc42de2ec74e608c0c02.tgz(effect@4.2.1)
-      alchemy: https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1)
+      alchemy: https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1)
       effect: 4.2.1
 
-  '@alchemy.run/cloudflare-runtime@https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/6b8ddbb01792318a5e64b5f810f199aff326203072dcc441ad7ba7ae0151ebb1.tgz(@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/d719d7fe024cfe91f4a76f89cd351e56740ae2ddf4003781fe1ddc8168af05bd.tgz(effect@4.2.1))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))':
+  '@alchemy.run/cloudflare-runtime@https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/4b5d943db0a9753a6b32f0b6f583b7871148596877817aff6f63de7ced1ec90f.tgz(@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/d719d7fe024cfe91f4a76f89cd351e56740ae2ddf4003781fe1ddc8168af05bd.tgz(effect@4.2.1))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))':
     dependencies:
       '@alchemy.run/node-utils': https://pkg.alchemy.run/@alchemy.run/node-utils/-/9d8585ec85f8ea7d371ebed45cc744a0b650c0744ec817633c7e90912c01dd6c.tgz(effect@4.2.1)
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.25)(workerd@1.20261216.1)
@@ -1535,12 +1535,12 @@ snapshots:
       - proxy-agent
       - typescript
 
-  ? '@alchemy.run/cloudflare@https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@cloudflare/workers-types@5.20261214.1)(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))'
+  ? '@alchemy.run/cloudflare@https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@cloudflare/workers-types@5.20261214.1)(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))'
   : dependencies:
-      '@alchemy.run/acme': https://pkg.alchemy.run/@alchemy.run/acme/-/efb83dd9f892e41108ce8124ec142cd3482a49b4360b49f4161cee61b8e09929.tgz(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)
-      '@alchemy.run/cloudflare-runtime': https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/6b8ddbb01792318a5e64b5f810f199aff326203072dcc441ad7ba7ae0151ebb1.tgz(@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/d719d7fe024cfe91f4a76f89cd351e56740ae2ddf4003781fe1ddc8168af05bd.tgz(effect@4.2.1))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))
-      '@alchemy.run/docker': https://pkg.alchemy.run/@alchemy.run/docker/-/ffa5f6afd92edadf7b9a05ffb07b7aa74f53cff0116e1fb13359fe26393367dc.tgz(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)
-      '@alchemy.run/sql': https://pkg.alchemy.run/@alchemy.run/sql/-/2d0d0f225089b7190b6af2f32ff8391fc6e8789382d2ce0559de49e9a4cb920d.tgz(@cloudflare/workers-types@5.20261214.1)(@effect/sql-d1@4.2.1(effect@4.2.1))(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)
+      '@alchemy.run/acme': https://pkg.alchemy.run/@alchemy.run/acme/-/9395f2e2236fcb6676d26548b9f0cab4960f54d009fbb01c2b3b6c734aa6ff61.tgz(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)
+      '@alchemy.run/cloudflare-runtime': https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/4b5d943db0a9753a6b32f0b6f583b7871148596877817aff6f63de7ced1ec90f.tgz(@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/d719d7fe024cfe91f4a76f89cd351e56740ae2ddf4003781fe1ddc8168af05bd.tgz(effect@4.2.1))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))
+      '@alchemy.run/docker': https://pkg.alchemy.run/@alchemy.run/docker/-/3d5efc2d0e2e2269c45198ab1ff655b0fa9468e97a4228d0f1b4bad520e9c7e2.tgz(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)
+      '@alchemy.run/sql': https://pkg.alchemy.run/@alchemy.run/sql/-/efd8a6594eed61a4589273edc2369f43537ded1c4c5a8f752f7b1cebf8b10218.tgz(@cloudflare/workers-types@5.20261214.1)(@effect/sql-d1@4.2.1(effect@4.2.1))(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)
       '@cloudflare/workers-types': 5.20261214.1
       '@distilled.cloud/aws': https://pkg.alchemy.run/@distilled.cloud/aws/-/c3354f39ef47d0af7bc890679d762cf09fd1ef6169ba7920668c764015f79697.tgz(effect@4.2.1)
       '@distilled.cloud/aws4signer': https://pkg.alchemy.run/@distilled.cloud/aws4signer/-/33ab7942a36d28aeea7f39587993e9186b64ccc1e1818f278248aaa921ee555a.tgz(effect@4.2.1)
@@ -1549,14 +1549,14 @@ snapshots:
       '@distilled.cloud/iceberg': https://pkg.alchemy.run/@distilled.cloud/iceberg/-/31b935a85aa699605f4e54905f2fb4d28ddc9fa08b6ddbf14b778a6239a5d5e8.tgz(effect@4.2.1)
       '@effect/sql-d1': 4.2.1(effect@4.2.1)
       '@effect/sql-sqlite-do': 4.2.1(effect@4.2.1)
-      alchemy: https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1)
+      alchemy: https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1)
       effect: 4.2.1
       pathe: 2.0.3
       picomatch: 4.0.7
       rolldown: 1.2.16
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@alchemy.run/frontend-frameworks': https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))
+      '@alchemy.run/frontend-frameworks': https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))
       '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0)
       vite: 8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)
     transitivePeerDependencies:
@@ -1571,26 +1571,26 @@ snapshots:
       - tedious
       - typescript
 
-  '@alchemy.run/convex@https://pkg.alchemy.run/@alchemy.run/convex/pr:4616:d6f69a8(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(convex@1.51.2)(effect@4.2.1)':
+  '@alchemy.run/convex@https://pkg.alchemy.run/@alchemy.run/convex/pr:4616:7a95353(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(convex@1.51.2)(effect@4.2.1)':
     dependencies:
       '@distilled.cloud/convex': https://pkg.alchemy.run/@distilled.cloud/convex/-/ce2dc744711b9b0e6db3290e971136e54141ccfb44499fb0ae267babfaf131ee.tgz(effect@4.2.1)
       '@distilled.cloud/core': https://pkg.alchemy.run/@distilled.cloud/core/-/3d0d86efbc3e7414dea35927929f6d1428b3289effcf257f0d18290b4ecf4bf0.tgz(effect@4.2.1)
       '@noble/ciphers': 2.5.0
-      alchemy: https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1)
+      alchemy: https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1)
       convex: 1.51.2
       effect: 4.2.1
       esbuild: 0.27.0
       rolldown: 1.2.16
 
-  '@alchemy.run/docker@https://pkg.alchemy.run/@alchemy.run/docker/-/ffa5f6afd92edadf7b9a05ffb07b7aa74f53cff0116e1fb13359fe26393367dc.tgz(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)':
+  '@alchemy.run/docker@https://pkg.alchemy.run/@alchemy.run/docker/-/3d5efc2d0e2e2269c45198ab1ff655b0fa9468e97a4228d0f1b4bad520e9c7e2.tgz(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)':
     dependencies:
-      alchemy: https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1)
+      alchemy: https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1)
       effect: 4.2.1
       rolldown: 1.2.16
 
-  '@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))':
+  '@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))':
     dependencies:
-      '@alchemy.run/cloudflare-runtime': https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/6b8ddbb01792318a5e64b5f810f199aff326203072dcc441ad7ba7ae0151ebb1.tgz(@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/d719d7fe024cfe91f4a76f89cd351e56740ae2ddf4003781fe1ddc8168af05bd.tgz(effect@4.2.1))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))
+      '@alchemy.run/cloudflare-runtime': https://pkg.alchemy.run/@alchemy.run/cloudflare-runtime/-/4b5d943db0a9753a6b32f0b6f583b7871148596877817aff6f63de7ced1ec90f.tgz(@distilled.cloud/cloudflare@https://pkg.alchemy.run/@distilled.cloud/cloudflare/-/d719d7fe024cfe91f4a76f89cd351e56740ae2ddf4003781fe1ddc8168af05bd.tgz(effect@4.2.1))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))
       '@alchemy.run/node-utils': https://pkg.alchemy.run/@alchemy.run/node-utils/-/9d8585ec85f8ea7d371ebed45cc744a0b650c0744ec817633c7e90912c01dd6c.tgz(effect@4.2.1)
       '@alchemy.run/redis': https://pkg.alchemy.run/@alchemy.run/redis/-/b17ce0b41d314f20af864bb1bd360f908e57d2bb71822346daa6253a7c74a93e.tgz(effect@4.2.1)
       '@distilled.cloud/aws': https://pkg.alchemy.run/@distilled.cloud/aws/-/c3354f39ef47d0af7bc890679d762cf09fd1ef6169ba7920668c764015f79697.tgz(effect@4.2.1)
@@ -1620,9 +1620,9 @@ snapshots:
 
   '@alchemy.run/sigil@0.1.0-alpha.6': {}
 
-  '@alchemy.run/sql@https://pkg.alchemy.run/@alchemy.run/sql/-/2d0d0f225089b7190b6af2f32ff8391fc6e8789382d2ce0559de49e9a4cb920d.tgz(@cloudflare/workers-types@5.20261214.1)(@effect/sql-d1@4.2.1(effect@4.2.1))(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)':
+  '@alchemy.run/sql@https://pkg.alchemy.run/@alchemy.run/sql/-/efd8a6594eed61a4589273edc2369f43537ded1c4c5a8f752f7b1cebf8b10218.tgz(@cloudflare/workers-types@5.20261214.1)(@effect/sql-d1@4.2.1(effect@4.2.1))(alchemy@https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1))(effect@4.2.1)':
     dependencies:
-      alchemy: https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1)
+      alchemy: https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1)
       effect: 4.2.1
     optionalDependencies:
       '@cloudflare/workers-types': 5.20261214.1
@@ -2163,7 +2163,7 @@ snapshots:
     dependencies:
       '@types/node': 24.19.5
 
-  alchemy@https://pkg.alchemy.run/alchemy/pr:4616:d6f69a8(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1):
+  alchemy@https://pkg.alchemy.run/alchemy/pr:4616:7a95353(@alchemy.run/frontend-frameworks@https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)))(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(effect@4.2.1)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))(ws@8.23.1):
     dependencies:
       '@alchemy.run/node-utils': https://pkg.alchemy.run/@alchemy.run/node-utils/-/9d8585ec85f8ea7d371ebed45cc744a0b650c0744ec817633c7e90912c01dd6c.tgz(effect@4.2.1)
       '@alchemy.run/sigil': 0.1.0-alpha.6
@@ -2176,7 +2176,7 @@ snapshots:
       tinyglobby: 0.2.17
       yaml: 2.9.1
     optionalDependencies:
-      '@alchemy.run/frontend-frameworks': https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:d6f69a8(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))
+      '@alchemy.run/frontend-frameworks': https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4616:7a95353(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@types/node@24.19.5)(effect@4.2.1)(typescript@5.9.3)(vite@8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1))
       '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0)
       vite: 8.3.8(@types/node@24.19.5)(esbuild@0.27.0)(yaml@2.9.1)
       ws: 8.23.1

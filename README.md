@@ -22,7 +22,7 @@ const site = yield* Cloudflare.Website.EffectUI("Website", {
 yield* Backend.pipe(Convex.deployTo({ deployment }));
 ```
 
-This example uses [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `d6f69a8`. Alchemy reads the TypeScript exports in `src/`, generates the Convex entry points in memory and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
+This example uses [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `7a95353`. Alchemy reads the TypeScript exports in `src/`, generates the Convex entry points in memory and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
 
 [`src/Backend.ts`](./src/Backend.ts) is the whole backend: every deployed function, the table, the components, the cron job, the route, and one Layer that implements the functions. The sample creates its own project so it won't replace an existing app's functions.
 
