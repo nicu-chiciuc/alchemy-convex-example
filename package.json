@@ -12,15 +12,15 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@alchemy.run/convex": "https://pkg.alchemy.run/@alchemy.run/convex/pr:4244:ca77d16",
+    "@alchemy.run/convex": "https://pkg.alchemy.run/@alchemy.run/convex/466c1ff",
     "@convex-dev/sharded-counter": "0.2.4",
-    "alchemy": "https://pkg.alchemy.run/alchemy/pr:4244:ca77d16",
+    "alchemy": "https://pkg.alchemy.run/alchemy/466c1ff",
     "convex": "1.51.2",
     "effect": "4.2.1"
   },
   "devDependencies": {
-    "@alchemy.run/cloudflare": "https://pkg.alchemy.run/@alchemy.run/cloudflare/pr:4244:ca77d16",
-    "@alchemy.run/frontend-frameworks": "https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/pr:4244:ca77d16",
+    "@alchemy.run/cloudflare": "https://pkg.alchemy.run/@alchemy.run/cloudflare/466c1ff",
+    "@alchemy.run/frontend-frameworks": "https://pkg.alchemy.run/@alchemy.run/frontend-frameworks/466c1ff",
     "@effect/platform-node": "4.2.1",
     "@types/node": "^24.0.0",
     "typescript": "~5.9.3",
