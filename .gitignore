@@ -5,3 +5,5 @@ node_modules/
 *.pem
 *.tsbuildinfo
 .DS_Store
+dist/
+.wrangler/

@@ -2,15 +2,7 @@ import * as Convex from "@alchemy.run/convex/Server";
 import * as Effect from "effect/Effect";
 import * as HttpRouter from "effect/http/HttpRouter";
 import * as Response from "effect/http/HttpServerResponse";
-import * as Layer from "effect/Layer";
 import { PrintEdition } from "./print.ts";
-import { frontPage } from "./page.ts";
-
-const home = HttpRouter.add(
-  "GET",
-  "/",
-  Effect.sync(() => Response.html(frontPage())),
-);
 
 const plainText = HttpRouter.add(
   "GET",
@@ -22,4 +14,4 @@ const plainText = HttpRouter.add(
   }),
 );
 
-export const http = Convex.http(Layer.merge(home, plainText), { main: import.meta.url });
+export const http = Convex.http(plainText, { main: import.meta.url });

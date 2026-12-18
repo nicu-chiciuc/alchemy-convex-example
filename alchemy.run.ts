@@ -1,18 +1,16 @@
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Convex from "@alchemy.run/convex";
-import { withRunRecord } from "@samebase/alchemy-kit/run-record";
 import * as Alchemy from "alchemy";
 import * as RemovalPolicy from "alchemy/RemovalPolicy";
 import * as Cron from "effect/Cron";
 import * as Effect from "effect/Effect";
+import * as Layer from "effect/Layer";
 import { Archive } from "./src/archive/archive.ts";
 import { Counter } from "./src/counter.ts";
+import { functions } from "./src/functions.ts";
 import { Headlines } from "./src/headlines.ts";
 import { http } from "./src/http.ts";
-import { printEdition } from "./src/print.node.ts";
-import { Publish, publish } from "./src/publish.ts";
-import { read } from "./src/read.ts";
-import { submit } from "./src/submit.ts";
+import { Publish } from "./src/publish.ts";
 
 // Local demos keep their own state and never touch the shared deployment.
 const repository = process.env.GITHUB_REPOSITORY;
@@ -20,9 +18,9 @@ const repository = process.env.GITHUB_REPOSITORY;
 export default Alchemy.Stack(
   repository ?? "MinutePress",
   {
-    providers: Convex.providers(),
+    providers: Layer.mergeAll(Cloudflare.providers(), Convex.providers()),
     state: repository
-      ? withRunRecord(Cloudflare.state({ workerName: "alchemy-convex-example-state" }))
+      ? Cloudflare.state({ workerName: "alchemy-convex-example-state" })
       : Alchemy.localState(),
   },
   Effect.gen(function* () {
@@ -37,15 +35,23 @@ export default Alchemy.Stack(
         : { type: "preview" }),
     });
 
+    const site = yield* Cloudflare.Website.Vite("Website", {
+      rootDir: "web",
+      env: {
+        VITE_CONVEX_URL: deployment.url,
+        VITE_CONVEX_SITE_URL: deployment.siteUrl,
+      },
+    });
+
     yield* Convex.Functions("Press", {
       deployment,
       schema: [Headlines],
-      functions: [submit, read, publish, printEdition],
+      functions,
       components: [Archive, Counter],
       crons: [Convex.cronJob("Publish an edition", Cron.parseUnsafe("* * * * *"), Publish)],
       http,
     });
 
-    return { url: deployment.url, siteUrl: deployment.siteUrl };
+    return { url: site.url, convexUrl: deployment.url };
   }),
 );
