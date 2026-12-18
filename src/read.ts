@@ -21,6 +21,7 @@ export class Read extends Convex.Query<Read>()("press:read", {
 
 export const read = Convex.serve(
   Read,
+  { main: import.meta.url },
   Layer.succeed(
     Read,
     Effect.fn(function* () {
@@ -35,5 +36,4 @@ export const read = Convex.serve(
       };
     }),
   ),
-  { main: import.meta.url },
 );

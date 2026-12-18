@@ -14,4 +14,4 @@ const plainText = HttpRouter.add(
   }),
 );
 
-export const http = Convex.http(plainText, { main: import.meta.url });
+export const http = Convex.http({ main: import.meta.url }, plainText);

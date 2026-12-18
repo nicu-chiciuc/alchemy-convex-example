@@ -7,6 +7,7 @@ import { Read } from "./read.ts";
 
 export const printEdition = Convex.serve(
   PrintEdition,
+  { main: import.meta.url, runtime: "node" },
   Layer.succeed(
     PrintEdition,
     Effect.fn(function* () {
@@ -19,5 +20,4 @@ export const printEdition = Convex.serve(
       return { text, etag };
     }),
   ),
-  { main: import.meta.url, runtime: "node" },
 );
