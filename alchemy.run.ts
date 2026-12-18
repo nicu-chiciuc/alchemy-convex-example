@@ -29,18 +29,19 @@ export default Alchemy.Stack(
         : { type: "preview" }),
     });
 
+    // `backend.url` is set by the push, so the page is built only after it.
+    const backend = yield* Backend.pipe(Convex.deployTo({ deployment }));
+
     const site = yield* Cloudflare.Website.EffectUI("Website", {
       // Production answers at minute-press.<subdomain>.workers.dev. Other stages get generated names.
       ...(production ? { name: "minute-press" } : {}),
       rootDir: "web",
       env: {
-        VITE_CONVEX_URL: deployment.url,
+        VITE_CONVEX_URL: backend.url,
         VITE_CONVEX_SITE_URL: deployment.siteUrl,
       },
     });
 
-    yield* Backend.pipe(Convex.deployTo({ deployment }));
-
-    return { url: site.url, convexUrl: deployment.url };
+    return { url: site.url, convexUrl: backend.url };
   }),
 );

@@ -11,18 +11,18 @@ Keep the page open to watch your headline go live. Expand an earlier edition to 
 Start with [alchemy.run.ts](./alchemy.run.ts). The stack creates a project and a deployment on Convex Cloud. A Cloudflare Worker serves the page, built with Effect UI, and Convex runs the backend.
 
 ```ts
+const backend = yield* Backend.pipe(Convex.deployTo({ deployment }));
+
 const site = yield* Cloudflare.Website.EffectUI("Website", {
   rootDir: "web",
   env: {
-    VITE_CONVEX_URL: deployment.url,
+    VITE_CONVEX_URL: backend.url,
     VITE_CONVEX_SITE_URL: deployment.siteUrl,
   },
 });
-
-yield* Backend.pipe(Convex.deployTo({ deployment }));
 ```
 
-This example uses [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `7a95353`. Alchemy reads the TypeScript exports in `src/`, generates the Convex entry points in memory and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
+This example uses [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `eff3814`. Alchemy reads the TypeScript exports in `src/`, generates the Convex entry points in memory and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
 
 [`src/Backend.ts`](./src/Backend.ts) is the whole backend: every deployed function, the table, the components, the cron job, the route, and one Layer that implements the functions. The sample creates its own project so it won't replace an existing app's functions.
 
