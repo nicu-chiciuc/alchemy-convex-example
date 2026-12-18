@@ -19,32 +19,25 @@ const site = yield* Cloudflare.Website.EffectUI("Website", {
   },
 });
 
-yield* Convex.Functions("Press", {
-  deployment,
-  schema: [Headlines],
-  functions,
-  components: [Archive, Counter],
-  crons: [Convex.cronJob("Publish an edition", Cron.parseUnsafe("* * * * *"), Publish)],
-  http,
-});
+yield* Backend.pipe(Convex.deployTo({ deployment }));
 ```
 
-This example uses [Alchemy PR #4244](https://github.com/alchemy-run/alchemy/pull/4244), pinned to `6556af7`. Alchemy reads the TypeScript exports in `src/`, generates the Convex entry points in memory and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
+This example uses [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `d6f69a8`. Alchemy reads the TypeScript exports in `src/`, generates the Convex entry points in memory and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
 
-[`functions`](./src/functions.ts) is the entire deployed function set. The sample creates its own project so it won't replace an existing app's functions.
+[`src/Backend.ts`](./src/Backend.ts) is the whole backend: every deployed function, the table, the components, the cron job, the route, and one Layer that implements the functions. The sample creates its own project so it won't replace an existing app's functions.
 
 ## Follow one headline
 
-1. [The browser page](./web/Press.ts) is an [Effect UI](https://ui.effect.website) component. A Subscription follows the live front page, and a Command submits a headline. [main.ts](./web/main.ts) connects them to Convex through the Convex browser client, and `Convex.api` types the calls from the same `functions` list, with no generated code.
+1. [The browser page](./web/Press.ts) is an [Effect UI](https://ui.effect.website) component. A Subscription follows the live front page, and a Command submits a headline. [main.ts](./web/main.ts) connects them to Convex through the Convex browser client, and `Convex.api` types the calls from the type of the backend, with no generated code.
 2. [The submit mutation](./src/submit.ts) saves the headline and increments a counter from [@convex-dev/sharded-counter](https://www.npmjs.com/package/@convex-dev/sharded-counter). Each edition has room for 20 headlines.
 3. At the start of each minute, the internal [publish mutation](./src/publish.ts) saves the queue in the [archive component](./src/archive/archive.ts) and clears it in one transaction. An empty minute leaves the last edition intact.
 4. The [live query](./src/read.ts) updates everyone’s front page and shows the previous four editions. The optional [plain text edition](./src/http.ts) at `/latest.txt` uses a [Node.js action](./src/print.node.ts) to format the text and compute its SHA-256 ETag.
 
 ## One file per function
 
-Each function has a file of its own: the class declares its path, arguments and result, and `Convex.serve` pairs the class with its Effect implementation. In the stack, `Publish` names the function the cron should call, and lowercase `publish` is the served function.
+Each function has a file of its own: the class declares its path, arguments and result, and a Layer implements it.
 
-The Node.js action is the exception. Its declaration is in [print.ts](./src/print.ts) and its handler in [print.node.ts](./src/print.node.ts), because the HTTP route calls the action from Convex's default runtime, which can't load Node.js code.
+The Node.js action is the exception. Its declaration is in [print.ts](./src/print.ts) and says `runtime: "node"`. Its Layer is in [print.node.ts](./src/print.node.ts). Alchemy leaves `*.node.ts` files out of the bundle for Convex's default runtime, which can't load Node.js code.
 
 ## GitHub Actions
 

@@ -2,15 +2,9 @@ import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Convex from "@alchemy.run/convex";
 import * as Alchemy from "alchemy";
 import * as RemovalPolicy from "alchemy/RemovalPolicy";
-import * as Cron from "effect/Cron";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { Archive } from "./src/archive/archive.ts";
-import { Counter } from "./src/counter.ts";
-import { functions } from "./src/functions.ts";
-import { Headlines } from "./src/headlines.ts";
-import { http } from "./src/http.ts";
-import { Publish } from "./src/publish.ts";
+import Backend from "./src/Backend.ts";
 
 // Local demos keep their own state and never touch the shared deployment.
 const repository = process.env.GITHUB_REPOSITORY;
@@ -45,14 +39,7 @@ export default Alchemy.Stack(
       },
     });
 
-    yield* Convex.Functions("Press", {
-      deployment,
-      schema: [Headlines],
-      functions,
-      components: [Archive, Counter],
-      crons: [Convex.cronJob("Publish an edition", Cron.parseUnsafe("* * * * *"), Publish)],
-      http,
-    });
+    yield* Backend.pipe(Convex.deployTo({ deployment }));
 
     return { url: site.url, convexUrl: deployment.url };
   }),
