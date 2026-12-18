@@ -25,7 +25,7 @@ jobs:
       - if: github.event.action != 'closed'
         run: pnpm typecheck
       - run: echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
-      - uses: alchemy-run/alchemy@edf188d9e076c5dea89a8ddd365804f0dc318466
+      - uses: alchemy-run/alchemy@2de9f7785a9089e270d93730e3172e7e50094e6c # v2.0.0-beta.88
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         env:
           CONVEX_ACCESS_TOKEN: ${{ secrets.CONVEX_ACCESS_TOKEN }}
