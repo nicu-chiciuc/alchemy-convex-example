@@ -1,0 +1,37 @@
+:root { --ink: #151b31; --blue: #273fc2; --rule: #bcc2d0; --paper: #fafaf6; --accent: #efff92 }
+* { box-sizing: border-box }
+body { max-width: 850px; margin: 5vh auto; padding: 0 22px; color: var(--ink); background: var(--paper); font: 17px/1.5 Arial, sans-serif }
+h1, h2, p, ol { margin: 0 }
+header, footer, .row, form { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+header { border-bottom: 5px double; padding-bottom: 14px }
+h1 { display: flex; align-items: center; font: bold clamp(2rem, 8vw, 4.7rem)/1 Georgia, serif; letter-spacing: -.065em }
+svg { width: .82em; margin-right: .15em; color: var(--blue) }
+a { color: inherit; text-underline-offset: 4px }
+header a, footer, .label, time, summary { font: 14px/1.5 ui-monospace, monospace }
+.label { font-weight: bold; text-transform: uppercase; letter-spacing: .08em }
+.desk { margin: 24px 0 34px; padding: clamp(16px, 4vw, 30px); background: var(--blue); color: white }
+label { font-weight: bold; font-size: 1.3rem }
+.desk p { margin-top: 8px }
+.timer { color: var(--accent); font: bold 1.25rem monospace }
+form { margin-top: 18px; gap: 8px }
+input, button { font: inherit; border: 0; padding: 14px; color: var(--ink); border-radius: 3px }
+input { flex: 1; min-width: 0; width: 100% }
+button { background: var(--accent); font-weight: bold; cursor: pointer }
+button:disabled { opacity: .65; cursor: default }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+form :focus-visible { outline-color: white }
+.notice { font-size: .95rem; color: var(--accent) }
+.queue { border-top: 1px solid #ffffff66; padding-top: 14px; margin-top: 20px }
+ol { padding-left: 1.5em }
+li { overflow-wrap: anywhere; margin-top: 8px }
+.stories { list-style: none; padding: 0; margin: 20px 0 32px }
+.stories li { font: bold clamp(1.65rem, 5vw, 2.8rem)/1.12 Georgia, serif; letter-spacing: -.035em; text-wrap: balance }
+.stories li + li, details { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 16px }
+summary { cursor: pointer; color: var(--blue) }
+footer { border-top: 2px solid; margin: 32px 0; padding-top: 12px }
+@media (max-width: 570px) {
+  body { padding: 0 14px; margin-top: 24px }
+  form { flex-direction: column; align-items: stretch }
+  .row { flex-wrap: wrap; gap: 4px }
+  header a, time, .label, footer { font-size: 12px }
+}

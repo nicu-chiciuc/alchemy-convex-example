@@ -11,6 +11,7 @@ import { Headlines } from "./headlines.ts";
 export class Read extends Convex.Query<Read>()("press:read", {
   args: Schema.Struct({}),
   returns: Schema.Struct({
+    capacity: Schema.Number,
     submitted: Schema.Number,
     pending: Schema.Array(Schema.String),
     latest: Schema.NullOr(Edition),
@@ -26,6 +27,7 @@ export const read = Convex.serve(
       const waiting = yield* Headlines.query().take(editionSize);
       const [latest, ...previous] = yield* Archive.run(Recent, {});
       return {
+        capacity: editionSize,
         submitted: yield* Convex.callQuery(Counter.api.public.count, { name: "submitted" }),
         pending: waiting.map((row) => row.headline),
         latest: latest ?? null,
