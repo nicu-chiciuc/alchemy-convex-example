@@ -5,10 +5,14 @@ import * as Alchemy from "alchemy";
 import * as RemovalPolicy from "alchemy/RemovalPolicy";
 import * as Cron from "effect/Cron";
 import * as Effect from "effect/Effect";
-import { Archive } from "./src/archive.ts";
+import { Archive } from "./src/archive/archive.ts";
+import { Counter } from "./src/counter.ts";
+import { Headlines } from "./src/headlines.ts";
 import { http } from "./src/http.ts";
-import { Counter, Headlines, Publish, publish, read, submit } from "./src/press.ts";
-import { printEdition } from "./src/print.ts";
+import { printEdition } from "./src/print.node.ts";
+import { Publish, publish } from "./src/publish.ts";
+import { read } from "./src/read.ts";
+import { submit } from "./src/submit.ts";
 
 // Local demos keep their own state and never touch the shared deployment.
 const repository = process.env.GITHUB_REPOSITORY;

@@ -27,12 +27,16 @@ The list defines the entire deployed function set. The sample creates its own pr
 
 ## Follow one headline
 
-1. [The browser page](./src/page.ts) uses the Convex browser client to submit a headline and subscribe to the live queue and editions. It uses the function paths from the [shared declarations](./src/api.ts).
-2. [The submit mutation](./src/press.ts) saves the headline and increments a counter from [@convex-dev/sharded-counter](https://www.npmjs.com/package/@convex-dev/sharded-counter). Each edition has room for 20 headlines.
-3. At the start of each minute, the internal [publish mutation](./src/press.ts) saves the queue in the [archive component](./src/archive.ts) and clears it in one transaction. An empty minute leaves the last edition intact.
-4. The live query updates everyone’s front page and shows the previous four editions. The optional [plain text edition](./src/http.ts) at `/latest.txt` uses a [Node.js action](./src/print.ts) to format the text and compute its SHA-256 ETag.
+1. [The browser page](./src/page.ts) uses the Convex browser client to submit a headline and subscribe to the live queue and editions. It takes the function paths from the declarations.
+2. [The submit mutation](./src/submit.ts) saves the headline and increments a counter from [@convex-dev/sharded-counter](https://www.npmjs.com/package/@convex-dev/sharded-counter). Each edition has room for 20 headlines.
+3. At the start of each minute, the internal [publish mutation](./src/publish.ts) saves the queue in the [archive component](./src/archive/archive.ts) and clears it in one transaction. An empty minute leaves the last edition intact.
+4. The [live query](./src/read.ts) updates everyone’s front page and shows the previous four editions. The optional [plain text edition](./src/http.ts) at `/latest.txt` uses a [Node.js action](./src/print.node.ts) to format the text and compute its SHA-256 ETag.
 
-In the stack, `Publish` names the function the cron should call. Lowercase `publish` pairs that declaration with its Effect implementation through `Convex.serve`. The same pattern applies to the other functions.
+## One file per function
+
+Each function has a file of its own: the class declares its path, arguments and result, and `Convex.serve` pairs the class with its Effect implementation. In the stack, `Publish` names the function the cron should call, and lowercase `publish` is the served function.
+
+The Node.js action is the exception. Its declaration is in [print.ts](./src/print.ts) and its handler in [print.node.ts](./src/print.node.ts), because the HTTP route calls the action from Convex's default runtime, which can't load Node.js code.
 
 ## GitHub Actions
 
