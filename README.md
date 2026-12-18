@@ -11,7 +11,7 @@ Keep the page open to watch your headline go live. Expand an earlier edition to 
 Start with [alchemy.run.ts](./alchemy.run.ts). The stack creates a project and a deployment on Convex Cloud. A Cloudflare Worker serves the page, built with Effect UI, and Convex runs the backend.
 
 ```ts
-const site = yield* Cloudflare.Website.Vite("Website", {
+const site = yield* Cloudflare.Website.EffectUI("Website", {
   rootDir: "web",
   env: {
     VITE_CONVEX_URL: deployment.url,

@@ -35,7 +35,7 @@ export default Alchemy.Stack(
         : { type: "preview" }),
     });
 
-    const site = yield* Cloudflare.Website.Vite("Website", {
+    const site = yield* Cloudflare.Website.EffectUI("Website", {
       // Production answers at minute-press.<subdomain>.workers.dev. Other stages get generated names.
       ...(production ? { name: "minute-press" } : {}),
       rootDir: "web",
