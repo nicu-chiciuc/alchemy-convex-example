@@ -15,6 +15,7 @@ export class Publish extends Convex.Mutation<Publish>()("press:publish", {
 
 export const publish = Convex.serve(
   Publish,
+  { main: import.meta.url },
   Layer.succeed(
     Publish,
     Effect.fn(function* () {
@@ -29,5 +30,4 @@ export const publish = Convex.serve(
       for (const row of batch) yield* Headlines.delete(row._id);
     }),
   ),
-  { main: import.meta.url },
 );

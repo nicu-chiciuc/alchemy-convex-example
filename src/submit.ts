@@ -13,6 +13,7 @@ export class Submit extends Convex.Mutation<Submit>()("press:submit", {
 
 export const submit = Convex.serve(
   Submit,
+  { main: import.meta.url },
   Layer.succeed(
     Submit,
     Effect.fn(function* (entry) {
@@ -24,5 +25,4 @@ export const submit = Convex.serve(
       return true;
     }),
   ),
-  { main: import.meta.url },
 );

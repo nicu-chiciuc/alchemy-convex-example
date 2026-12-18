@@ -12,6 +12,7 @@ export class Recent extends Convex.Query<Recent>()("editions:recent", {
 
 export const recent = Convex.serve(
   Recent,
+  { main: import.meta.url },
   Layer.succeed(
     Recent,
     Effect.fn(function* () {
@@ -19,5 +20,4 @@ export const recent = Convex.serve(
       return rows.map(({ publishedAt, headlines }) => ({ publishedAt, headlines }));
     }),
   ),
-  { main: import.meta.url },
 );
