@@ -1,7 +1,7 @@
 import * as Convex from "@alchemy.run/convex";
 import * as Cron from "effect/Cron";
 import * as Layer from "effect/Layer";
-import { Archive, ArchiveLive } from "./archive/archive.ts";
+import ArchiveLive, { Archive } from "./archive/archive.ts";
 import { Counter } from "./counter.ts";
 import { Headlines } from "./headlines.ts";
 import { http } from "./http.ts";
@@ -20,7 +20,7 @@ export const Press = Convex.Server("Press", {
   http,
 });
 
-export default Layer.mergeAll(SubmitLive, ReadLive, PublishLive, PrintEditionLive).pipe(
-  Press.register({ main: import.meta.url }),
-  Layer.provide(ArchiveLive),
+export default Press.make(
+  { main: import.meta.url },
+  Layer.mergeAll(SubmitLive, ReadLive, PublishLive, PrintEditionLive, ArchiveLive),
 );

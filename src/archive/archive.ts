@@ -10,4 +10,4 @@ export const Archive = Convex.Component("archive", {
   functions: [Save, Recent],
 });
 
-export const ArchiveLive = Layer.mergeAll(SaveLive, RecentLive).pipe(Archive.register);
+export default Archive.make({ main: import.meta.url }, Layer.mergeAll(SaveLive, RecentLive));
