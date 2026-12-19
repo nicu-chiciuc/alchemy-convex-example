@@ -20,8 +20,7 @@ export const Press = Convex.Server("Press", {
   http,
 });
 
-export default Press.make().pipe(
-  Layer.provide([SubmitLive, ReadLive, PublishLive, PrintEditionLive]),
+export default Layer.mergeAll(SubmitLive, ReadLive, PublishLive, PrintEditionLive).pipe(
   Press.register({ main: import.meta.url }),
   Layer.provide(ArchiveLive),
 );

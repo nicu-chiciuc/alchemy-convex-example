@@ -22,7 +22,7 @@ const site = yield* Cloudflare.Website.EffectUI("Website", {
 });
 ```
 
-The Convex package comes from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `a389eba`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
+The Convex package comes from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `06b1307`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
 
 The stack imports the default export of [the backend module](./src/Backend.ts) as `PressLive` and supplies it with `Effect.provide(PressLive)`. The sample creates its own project so it won't replace another app's functions.
 
@@ -48,23 +48,21 @@ export const Archive = Convex.Component("archive", {
   functions: [Save, Recent],
 });
 
-export const ArchiveLive = Archive.make().pipe(
-  Layer.provide([SaveLive, RecentLive]),
-  Archive.register,
-);
+export const ArchiveLive = Layer.mergeAll(SaveLive, RecentLive).pipe(Archive.register);
 ```
 
 The server's default export assembles the implementation that ships with the app.
 
 ```ts
-export default Press.make().pipe(
-  Layer.provide([SubmitLive, ReadLive, PublishLive, PrintEditionLive]),
+export default Layer.mergeAll(SubmitLive, ReadLive, PublishLive, PrintEditionLive).pipe(
   Press.register({ main: import.meta.url }),
   Layer.provide(ArchiveLive),
 );
 ```
 
-Supply the app’s own handlers before `Press.register` and its local component implementations after it. This lets Convex build each component’s handlers with its own configuration. The counter package ships its own implementation.
+`Layer.mergeAll` combines the app’s four handlers. `Press.register` checks that the Layer implements every function declared by `Press` and records which local components the app needs. `Layer.provide(ArchiveLive)` supplies the archive. The counter package ships its own implementation.
+
+With one handler, pipe its Layer straight into `register`. With no functions, start with `Layer.empty`.
 
 ## Follow one headline
 
