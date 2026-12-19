@@ -8,8 +8,7 @@ export class Save extends Convex.Mutation<Save>()("editions:save", {
   args: Edition,
 }) {}
 
-export const save = Convex.serve(
+export const SaveLive = Layer.succeed(
   Save,
-  { main: import.meta.url },
-  Layer.succeed(Save, (edition) => Effect.asVoid(Editions.insert(edition))),
+  (edition) => Effect.asVoid(Editions.insert(edition)),
 );

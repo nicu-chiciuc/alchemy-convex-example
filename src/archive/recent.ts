@@ -10,14 +10,10 @@ export class Recent extends Convex.Query<Recent>()("editions:recent", {
   returns: Schema.Array(Edition),
 }) {}
 
-export const recent = Convex.serve(
+export const RecentLive = Layer.succeed(
   Recent,
-  { main: import.meta.url },
-  Layer.succeed(
-    Recent,
-    Effect.fn(function* () {
-      const rows = yield* Editions.query((q) => q.order("desc")).take(5);
-      return rows.map(({ publishedAt, headlines }) => ({ publishedAt, headlines }));
-    }),
-  ),
+  Effect.fn(function* () {
+    const rows = yield* Editions.query((q) => q.order("desc")).take(5);
+    return rows.map(({ publishedAt, headlines }) => ({ publishedAt, headlines }));
+  }),
 );

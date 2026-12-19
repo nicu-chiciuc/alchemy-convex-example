@@ -4,7 +4,7 @@ import * as Alchemy from "alchemy";
 import * as RemovalPolicy from "alchemy/RemovalPolicy";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import Backend from "./src/Backend.ts";
+import PressLive, { Press } from "./src/Backend.ts";
 
 // Local demos keep their own state and never touch the shared deployment.
 const repository = process.env.GITHUB_REPOSITORY;
@@ -30,7 +30,7 @@ export default Alchemy.Stack(
     });
 
     // `backend.url` is set by the push, so the page is built only after it.
-    const backend = yield* Backend.pipe(Convex.deployTo({ deployment }));
+    const backend = yield* Press.deploy({ deployment });
 
     const site = yield* Cloudflare.Website.EffectUI("Website", {
       // Production answers at minute-press.<subdomain>.workers.dev. Other stages get generated names.
@@ -43,5 +43,5 @@ export default Alchemy.Stack(
     });
 
     return { url: site.url, convexUrl: backend.url };
-  }),
+  }).pipe(Effect.provide(PressLive)),
 );

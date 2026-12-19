@@ -11,7 +11,7 @@ Keep the page open to watch your headline go live. Expand an earlier edition to 
 Start with [alchemy.run.ts](./alchemy.run.ts). The stack creates a project and a deployment on Convex Cloud. A Cloudflare Worker serves the page, built with Effect UI, and Convex runs the backend.
 
 ```ts
-const backend = yield* Backend.pipe(Convex.deployTo({ deployment }));
+const backend = yield* Press.deploy({ deployment });
 
 const site = yield* Cloudflare.Website.EffectUI("Website", {
   rootDir: "web",
@@ -22,9 +22,49 @@ const site = yield* Cloudflare.Website.EffectUI("Website", {
 });
 ```
 
-This example uses [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `eff3814`. Alchemy reads the TypeScript exports in `src/`, generates the Convex entry points in memory and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
+The Convex package comes from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `a389eba`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
 
-[`src/Backend.ts`](./src/Backend.ts) is the whole backend: every deployed function, the table, the components, the cron job, the route, and one Layer that implements the functions. The sample creates its own project so it won't replace an existing app's functions.
+The stack imports the default export of [the backend module](./src/Backend.ts) as `PressLive` and supplies it with `Effect.provide(PressLive)`. The sample creates its own project so it won't replace another app's functions.
+
+## Where the implementations go
+
+The named export `Press` declares the app. Each push replaces the deployed functions, so list all of them here. The page imports the type of `Press` to check its calls.
+
+```ts
+export const Press = Convex.Server("Press", {
+  functions: [Submit, Read, Publish, PrintEdition],
+  schema: [Headlines],
+  components: [Archive, Counter],
+  crons: [Convex.cronJob("Publish an edition", Cron.parseUnsafe("* * * * *"), Publish)],
+  http,
+});
+```
+
+The local archive follows the same pattern. Its declaration lists the two operations the app can call. Each operation has a Layer that supplies its implementation.
+
+```ts
+export const Archive = Convex.Component("archive", {
+  schema: [Editions],
+  functions: [Save, Recent],
+});
+
+export const ArchiveLive = Archive.make().pipe(
+  Layer.provide([SaveLive, RecentLive]),
+  Archive.register,
+);
+```
+
+The server's default export assembles the implementation that ships with the app.
+
+```ts
+export default Press.make().pipe(
+  Layer.provide([SubmitLive, ReadLive, PublishLive, PrintEditionLive]),
+  Press.register({ main: import.meta.url }),
+  Layer.provide(ArchiveLive),
+);
+```
+
+Supply the app’s own handlers before `Press.register` and its local component implementations after it. This lets Convex build each component’s handlers with its own configuration. The counter package ships its own implementation.
 
 ## Follow one headline
 

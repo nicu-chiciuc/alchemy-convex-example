@@ -6,7 +6,7 @@ import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";
 import * as Stream from "effect/Stream";
 import { BrowserHost } from "effect/ui/html";
-import type Backend from "../src/Backend.ts";
+import type { Press as Backend } from "../src/Backend.ts";
 import { Press, PressClient, PressError, SubmitHeadlineLive } from "./Press.ts";
 
 /** The typed `api` of the deployed functions, with no generated code. */
