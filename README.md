@@ -22,7 +22,7 @@ const site = yield* Cloudflare.Website.EffectUI("Website", {
 });
 ```
 
-The Convex package comes from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `f345cf2`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
+The Convex package comes from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `f240ee7`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
 
 The stack imports the default export of [the backend module](./src/Backend.ts) as `PressLive` and supplies it with `Effect.provide(PressLive)`. The sample creates its own project so it won't replace another app's functions.
 
@@ -65,6 +65,21 @@ Both declarations have the same `make` method. The first argument tells Alchemy 
 `Archive.make` gives Press a Layer containing the archive’s module URL and its handler Layer. Loading Press leaves the archive handlers unbuilt. When Convex calls an archive function, it loads the archive module directly and builds its handlers there.
 
 With a single handler, pass its Layer directly as the second argument. A tables-only server can pass `Layer.empty`.
+
+## When to call `mount`
+
+Minute Press has one archive. Listing `Archive` in `components` installs it under its default name, `"archive"`. A paper with two separate editions could install the same component twice.
+
+```ts
+const Morning = Archive.mount({ name: "morning" });
+const Evening = Archive.mount({ name: "evening" });
+
+const components = [Morning, Evening, Counter] as const;
+```
+
+Pass this list as the `components` property of `Press`. The parent picks which archive to call. For example, `yield* Morning.run(Recent, {})` reads only the morning editions. Press still includes `ArchiveLive` once in `Layer.mergeAll`. Both archives run the same code and Convex keeps their tables separate.
+
+The name identifies the stored data. Keep `"archive"` to keep reading the existing editions. A new name starts a separate archive. For a component with HTTP routes or environment variables, the parent can also set `httpPrefix` and `env` on each mount.
 
 ## Follow one headline
 
