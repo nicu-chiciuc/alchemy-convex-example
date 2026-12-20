@@ -4,7 +4,7 @@ import * as Layer from "effect/Layer";
 import ArchiveLive, { Archive } from "./archive/archive.ts";
 import { Counter } from "./counter.ts";
 import { Headlines } from "./headlines.ts";
-import { http } from "./http.ts";
+import { PressHttp, PressHttpLive } from "./http.ts";
 import { PrintEdition } from "./print.ts";
 import { PrintEditionLive } from "./print.node.ts";
 import { Publish, PublishLive } from "./publish.ts";
@@ -17,10 +17,10 @@ export const Press = Convex.Server("Press", {
   schema: [Headlines],
   components: [Archive, Counter],
   crons: [Convex.cronJob("Publish an edition", Cron.parseUnsafe("* * * * *"), Publish)],
-  http,
+  http: PressHttp,
 });
 
 export default Press.make(
   { main: import.meta.url },
-  Layer.mergeAll(SubmitLive, ReadLive, PublishLive, PrintEditionLive, ArchiveLive),
+  Layer.mergeAll(SubmitLive, ReadLive, PublishLive, PrintEditionLive, PressHttpLive, ArchiveLive),
 );
