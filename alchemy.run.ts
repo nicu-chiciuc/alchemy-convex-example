@@ -29,12 +29,8 @@ export default Alchemy.Stack(
         : { type: "preview" }),
     });
 
-    // One deployment of PR #5 lets the current provider release its push record.
-    // The existing deployment keeps serving the same code and archive.
-    const backend =
-      repository === "nicu-chiciuc/alchemy-convex-example" && (yield* Alchemy.Stage) === "staging-5"
-        ? deployment
-        : yield* Press.deploy({ deployment });
+    // `backend.url` is set by the push, so the page is built only after it.
+    const backend = yield* Press.deploy({ deployment });
 
     const site = yield* Cloudflare.Website.EffectUI("Website", {
       // Production answers at minute-press.<subdomain>.workers.dev. Other stages get generated names.

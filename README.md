@@ -22,7 +22,7 @@ const site = yield* Cloudflare.Website.EffectUI("Website", {
 });
 ```
 
-The Convex package comes from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `3060886`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
+The Convex package comes from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned to `b8116fc`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
 
 The stack imports the default export of [the backend module](./src/Backend.ts) as `PressLive` and supplies it with `Effect.provide(PressLive)`. The sample creates its own project so it won't replace another app's functions.
 
