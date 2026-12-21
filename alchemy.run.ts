@@ -45,14 +45,18 @@ export default Alchemy.Stack(
       },
     });
 
-    yield* Convex.Functions("Press", {
-      deployment,
-      schema: [Headlines],
-      functions,
-      components: [Archive, Counter],
-      crons: [Convex.cronJob("Publish an edition", Cron.parseUnsafe("* * * * *"), Publish)],
-      http,
-    });
+    // One production deploy releases the old push record before the switch to Convex.Server.
+    // The deployment keeps serving its code and archive throughout the transition.
+    if (!(production && repository === "nicu-chiciuc/alchemy-convex-example")) {
+      yield* Convex.Functions("Press", {
+        deployment,
+        schema: [Headlines],
+        functions,
+        components: [Archive, Counter],
+        crons: [Convex.cronJob("Publish an edition", Cron.parseUnsafe("* * * * *"), Publish)],
+        http,
+      });
+    }
 
     return { url: site.url, convexUrl: deployment.url };
   }),
