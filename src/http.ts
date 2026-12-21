@@ -9,13 +9,13 @@ import * as Response from "effect/http/HttpServerResponse";
 import * as Schema from "effect/Schema";
 import { PrintEdition } from "./print.ts";
 
-const Latest = HttpApiEndpoint.get("latest", "/latest.txt", {
+class Latest extends HttpApiEndpoint.get("latest", "/latest.txt", {
   success: Schema.String.pipe(HttpApiSchema.asText()),
   error: Schema.String.pipe(HttpApiSchema.asText(), HttpApiSchema.status(404)),
-});
+}) {}
 
-const Editions = HttpApiGroup.make("editions").add(Latest);
-export const PressHttp = HttpApi.make("Press").add(Editions);
+class Editions extends HttpApiGroup.make("editions").add(Latest) {}
+export class PressHttp extends HttpApi.make("Press").add(Editions) {}
 
 export const PressHttpLive = HttpApiBuilder.group(PressHttp, "editions", (handlers) =>
   handlers.handle("latest", () =>

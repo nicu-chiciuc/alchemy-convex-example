@@ -6,9 +6,24 @@ A tiny community newspaper built with Convex, Effect and Alchemy. [Write a headl
 
 Keep the page open to watch your headline go live. Expand an earlier edition to read it again. All submissions are public, so leave out personal information.
 
+## Start with one function
+
+Open [the submit mutation](./src/submit.ts). The class describes the call. The Layer below it implements the call.
+
+```ts
+export class Submit extends Convex.Mutation<Submit>()("press:submit", {
+  args: Headline,
+  returns: Schema.Boolean,
+}) {}
+```
+
+The [page](./web/main.ts) calls `client.mutation(api.press.submit, { headline })`. The name `press:submit` gives the client `api.press.submit`. The result tells the page whether the headline fit in the next edition.
+
+Follow `Submit` and `SubmitLive` into [the backend](./src/Backend.ts). `Press` lists the operations the app offers. `Press.make` connects them to their implementations. Compare that file with [the archive](./src/archive/archive.ts) to see the same pattern in a component.
+
 ## The stack
 
-Start with [alchemy.run.ts](./alchemy.run.ts). The stack creates a project and a deployment on Convex Cloud. A Cloudflare Worker serves the page, built with Effect UI, and Convex runs the backend.
+The [Alchemy stack](./alchemy.run.ts) creates a project and a deployment on Convex Cloud. A Cloudflare Worker serves the page, built with Effect UI, and Convex runs the backend.
 
 ```ts
 const backend = yield* Press.deploy({ deployment });
@@ -22,7 +37,7 @@ const site = yield* Cloudflare.Website.EffectUI("Website", {
 });
 ```
 
-This local HTTP example uses the Convex provider from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616) at `b5dc643a8`. The lockfile still pins `b8116fc`, which predates typed HTTP declarations. A fresh install needs the local provider linked before type checking or deploying. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
+This example uses preview packages from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616). The lockfile pins the builds, including the Convex provider at `b5dc643`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. You can type-check the app before the first deploy.
 
 The stack imports the default export of [the backend module](./src/Backend.ts) as `PressLive` and supplies it with `Effect.provide(PressLive)`. The sample creates its own project so it won't replace another app's functions.
 
@@ -62,11 +77,17 @@ export default Press.make(
 
 Both declarations have the same `make` method. The first argument tells Alchemy which module to bundle. The second supplies the implementations. TypeScript checks that every declared function, HTTP group and local component is covered. The counter package ships its own implementation.
 
-In the HTTP module, `PressHttp` declares a GET endpoint for the plain text edition and a 404 response for an empty archive. `PressHttpLive` implements the endpoint with Effect’s `HttpApiBuilder.group`. Alchemy generates the router from the same module URL as the functions.
-
 `Archive.make` gives Press a Layer containing the archive’s module URL and its handler Layer. Loading Press leaves the archive handlers unbuilt. When Convex calls an archive function, it loads the archive module directly and builds its handlers there.
 
 With a single handler, pass its Layer directly as the second argument. A tables-only server can pass `Layer.empty`.
+
+## Follow an HTTP request
+
+In [the HTTP module](./src/http.ts), `Latest` describes `GET /latest.txt` and its two possible text responses. `PressHttp` collects the routes. `PressHttpLive` implements the group with Effect’s `HttpApiBuilder.group`.
+
+The handler calls [PrintEdition](./src/print.ts), an internal Node.js action. It returns the latest edition with an ETag, or a 404 if the archive is empty. The browser can request the text over HTTP without calling the internal action directly.
+
+In this provider preview, Convex registers a wildcard per HTTP method. Convex reports `GET /*` and Effect matches `/latest.txt` inside that handler. An unknown path returns 404.
 
 ## When to call `mount`
 
@@ -92,7 +113,7 @@ The name identifies the stored data. Keep `"archive"` to keep reading the existi
 
 ## One file per function
 
-Each function has a file of its own: the class declares its path, arguments and result, and a Layer implements it.
+Each query and mutation keeps its declaration and implementation together.
 
 The Node.js action is the exception. Its declaration is in [print.ts](./src/print.ts) and says `runtime: "node"`. Its Layer is in [print.node.ts](./src/print.node.ts). Alchemy leaves `*.node.ts` files out of the bundle for Convex's default runtime, which can't load Node.js code.
 
