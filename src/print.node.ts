@@ -5,19 +5,15 @@ import * as Layer from "effect/Layer";
 import { PrintEdition } from "./print.ts";
 import { Read } from "./read.ts";
 
-export const printEdition = Convex.serve(
+export const PrintEditionLive = Layer.succeed(
   PrintEdition,
-  { main: import.meta.url, runtime: "node" },
-  Layer.succeed(
-    PrintEdition,
-    Effect.fn(function* () {
-      const { latest } = yield* Convex.run(Read, {});
-      if (!latest) return null;
+  Effect.fn(function* () {
+    const { latest } = yield* Convex.run(Read, {});
+    if (!latest) return null;
 
-      const date = new Date(latest.publishedAt).toISOString();
-      const text = ["Minute Press", date, "", ...latest.headlines, ""].join("\n");
-      const etag = createHash("sha256").update(text).digest("hex");
-      return { text, etag };
-    }),
-  ),
+    const date = new Date(latest.publishedAt).toISOString();
+    const text = ["Minute Press", date, "", ...latest.headlines, ""].join("\n");
+    const etag = createHash("sha256").update(text).digest("hex");
+    return { text, etag };
+  }),
 );

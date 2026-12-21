@@ -6,45 +6,116 @@ A tiny community newspaper built with Convex, Effect and Alchemy. [Write a headl
 
 Keep the page open to watch your headline go live. Expand an earlier edition to read it again. All submissions are public, so leave out personal information.
 
-## The stack
+## Start with one function
 
-Start with [alchemy.run.ts](./alchemy.run.ts). The stack creates a project and a deployment on Convex Cloud. A Cloudflare Worker serves the page, built with Effect UI, and Convex runs the backend.
+Open [the submit mutation](./src/submit.ts). The class describes the call. The Layer below it implements the call.
 
 ```ts
+export class Submit extends Convex.Mutation<Submit>()("press:submit", {
+  args: Headline,
+  returns: Schema.Boolean,
+}) {}
+```
+
+The [page](./web/main.ts) calls `client.mutation(api.press.submit, { headline })`. The name `press:submit` gives the client `api.press.submit`. The result tells the page whether the headline fit in the next edition.
+
+Follow `Submit` and `SubmitLive` into [the backend](./src/Backend.ts). `Press` lists the operations the app offers. `Press.make` connects them to their implementations. Compare that file with [the archive](./src/archive/archive.ts) to see the same pattern in a component.
+
+## The stack
+
+The [Alchemy stack](./alchemy.run.ts) creates a project and a deployment on Convex Cloud. A Cloudflare Worker serves the page, built with Effect UI, and Convex runs the backend.
+
+```ts
+const backend = yield* Press.deploy({ deployment });
+
 const site = yield* Cloudflare.Website.EffectUI("Website", {
   rootDir: "web",
   env: {
-    VITE_CONVEX_URL: deployment.url,
+    VITE_CONVEX_URL: backend.url,
     VITE_CONVEX_SITE_URL: deployment.siteUrl,
   },
 });
+```
 
-yield* Convex.Functions("Press", {
-  deployment,
+This example uses preview packages from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616). The lockfile pins the builds, including the Convex provider at `b5dc643`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. You can type-check the app before the first deploy.
+
+The stack imports the default export of [the backend module](./src/Backend.ts) as `PressLive` and supplies it with `Effect.provide(PressLive)`. The sample creates its own project so it won't replace another app's functions.
+
+## Where the implementations go
+
+The named export `Press` declares the app. Each push replaces the deployed functions, so list all of them here. The page imports the type of `Press` to check its calls.
+
+```ts
+export const Press = Convex.Server("Press", {
+  functions: [Submit, Read, Publish, PrintEdition],
   schema: [Headlines],
-  functions,
   components: [Archive, Counter],
   crons: [Convex.cronJob("Publish an edition", Cron.parseUnsafe("* * * * *"), Publish)],
-  http,
+  http: PressHttp,
 });
 ```
 
-This example uses [Alchemy PR #4244](https://github.com/alchemy-run/alchemy/pull/4244), pinned to `6556af7`. Alchemy reads the TypeScript exports in `src/`, generates the Convex entry points in memory and pushes the bundle directly. There is no `convex/` directory, code generation step or Convex CLI invocation.
+The local archive follows the same pattern. Its declaration lists the two operations the app can call. Each operation has a Layer that supplies its implementation.
 
-[`functions`](./src/functions.ts) is the entire deployed function set. The sample creates its own project so it won't replace an existing app's functions.
+```ts
+export const Archive = Convex.Component("archive", {
+  schema: [Editions],
+  functions: [Save, Recent],
+});
+
+export default Archive.make({ main: import.meta.url }, Layer.mergeAll(SaveLive, RecentLive));
+```
+
+Press imports that default export as `ArchiveLive` and includes it alongside its own handlers.
+
+```ts
+export default Press.make(
+  { main: import.meta.url },
+  Layer.mergeAll(SubmitLive, ReadLive, PublishLive, PrintEditionLive, PressHttpLive, ArchiveLive),
+);
+```
+
+Both declarations have the same `make` method. The first argument tells Alchemy which module to bundle. The second supplies the implementations. TypeScript checks that every declared function, HTTP group and local component is covered. The counter package ships its own implementation.
+
+`Archive.make` gives Press a Layer containing the archive’s module URL and its handler Layer. Loading Press leaves the archive handlers unbuilt. When Convex calls an archive function, it loads the archive module directly and builds its handlers there.
+
+With a single handler, pass its Layer directly as the second argument. A tables-only server can pass `Layer.empty`.
+
+## Follow an HTTP request
+
+In [the HTTP module](./src/http.ts), `Latest` describes `GET /latest.txt` and its two possible text responses. `PressHttp` collects the routes. `PressHttpLive` implements the group with Effect’s `HttpApiBuilder.group`.
+
+The handler calls [PrintEdition](./src/print.ts), an internal Node.js action. It returns the latest edition with an ETag, or a 404 if the archive is empty. The browser can request the text over HTTP without calling the internal action directly.
+
+In this provider preview, Convex registers a wildcard per HTTP method. Convex reports `GET /*` and Effect matches `/latest.txt` inside that handler. An unknown path returns 404.
+
+## When to call `mount`
+
+Minute Press has one archive. Listing `Archive` in `components` installs it under its default name, `"archive"`. A paper with two separate editions could install the same component twice.
+
+```ts
+const Morning = Archive.mount({ name: "morning" });
+const Evening = Archive.mount({ name: "evening" });
+
+const components = [Morning, Evening, Counter] as const;
+```
+
+Pass this list as the `components` property of `Press`. The parent picks which archive to call. For example, `yield* Morning.run(Recent, {})` reads only the morning editions. Press still includes `ArchiveLive` once in `Layer.mergeAll`. Both archives run the same code and Convex keeps their tables separate.
+
+The name identifies the stored data. Keep `"archive"` to keep reading the existing editions. A new name starts a separate archive. For a component with HTTP routes or environment variables, the parent can also set `httpPrefix` and `env` on each mount.
 
 ## Follow one headline
 
-1. [The browser page](./web/Press.ts) is an [Effect UI](https://ui.effect.website) component. A Subscription follows the live front page, and a Command submits a headline. [main.ts](./web/main.ts) connects them to Convex through the Convex browser client, and `Convex.api` types the calls from the same `functions` list, with no generated code.
+1. [The browser page](./web/Press.ts) is an [Effect UI](https://ui.effect.website) component. A Subscription follows the live front page, and a Command submits a headline. [main.ts](./web/main.ts) connects them to Convex through the Convex browser client, and `Convex.api` types the calls from the type of the backend, with no generated code.
 2. [The submit mutation](./src/submit.ts) saves the headline and increments a counter from [@convex-dev/sharded-counter](https://www.npmjs.com/package/@convex-dev/sharded-counter). Each edition has room for 20 headlines.
 3. At the start of each minute, the internal [publish mutation](./src/publish.ts) saves the queue in the [archive component](./src/archive/archive.ts) and clears it in one transaction. An empty minute leaves the last edition intact.
 4. The [live query](./src/read.ts) updates everyone’s front page and shows the previous four editions. The optional [plain text edition](./src/http.ts) at `/latest.txt` uses a [Node.js action](./src/print.node.ts) to format the text and compute its SHA-256 ETag.
 
 ## One file per function
 
-Each function has a file of its own: the class declares its path, arguments and result, and `Convex.serve` pairs the class with its Effect implementation. In the stack, `Publish` names the function the cron should call, and lowercase `publish` is the served function.
+Each query and mutation keeps its declaration and implementation together.
 
-The Node.js action is the exception. Its declaration is in [print.ts](./src/print.ts) and its handler in [print.node.ts](./src/print.node.ts), because the HTTP route calls the action from Convex's default runtime, which can't load Node.js code.
+The Node.js action is the exception. Its declaration is in [print.ts](./src/print.ts) and says `runtime: "node"`. Its Layer is in [print.node.ts](./src/print.node.ts). Alchemy leaves `*.node.ts` files out of the bundle for Convex's default runtime, which can't load Node.js code.
 
 ## GitHub Actions
 

@@ -11,18 +11,14 @@ export class Submit extends Convex.Mutation<Submit>()("press:submit", {
   returns: Schema.Boolean,
 }) {}
 
-export const submit = Convex.serve(
+export const SubmitLive = Layer.succeed(
   Submit,
-  { main: import.meta.url },
-  Layer.succeed(
-    Submit,
-    Effect.fn(function* (entry) {
-      // Only accept submissions that will fit in the next edition.
-      const waiting = yield* Headlines.query().take(editionSize);
-      if (waiting.length === editionSize) return false;
-      yield* Headlines.insert(entry);
-      yield* Convex.callMutation(Counter.api.public.add, { name: "submitted", count: 1 });
-      return true;
-    }),
-  ),
+  Effect.fn(function* (entry) {
+    // Only accept submissions that will fit in the next edition.
+    const waiting = yield* Headlines.query().take(editionSize);
+    if (waiting.length === editionSize) return false;
+    yield* Headlines.insert(entry);
+    yield* Convex.callMutation(Counter.api.public.add, { name: "submitted", count: 1 });
+    return true;
+  }),
 );
