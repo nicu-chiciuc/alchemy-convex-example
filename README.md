@@ -37,7 +37,7 @@ const site = yield* Cloudflare.Website.EffectUI("Website", {
 });
 ```
 
-This example uses preview packages from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616). The lockfile pins the builds, including the Convex provider at `b5dc643`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. You can type-check the app before the first deploy.
+This example uses preview packages from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616). The lockfile pins the builds, including the Convex provider at `aeb324b`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. You can type-check the app before the first deploy.
 
 The stack imports the default export of [the backend module](./src/Backend.ts) as `PressLive` and supplies it with `Effect.provide(PressLive)`. The sample creates its own project so it won't replace another app's functions.
 
@@ -51,7 +51,7 @@ export const Press = Convex.Server("Press", {
   schema: [Headlines],
   components: [Archive, Counter],
   crons: [Convex.cronJob("Publish an edition", Cron.parseUnsafe("* * * * *"), Publish)],
-  http: PressHttp,
+  http: [Latest],
 });
 ```
 
@@ -71,11 +71,11 @@ Press imports that default export as `ArchiveLive` and includes it alongside its
 ```ts
 export default Press.make(
   { main: import.meta.url },
-  Layer.mergeAll(SubmitLive, ReadLive, PublishLive, PrintEditionLive, PressHttpLive, ArchiveLive),
+  Layer.mergeAll(SubmitLive, ReadLive, PublishLive, PrintEditionLive, LatestLive, ArchiveLive),
 );
 ```
 
-Both declarations have the same `make` method. The first argument tells Alchemy which module to bundle. The second supplies the implementations. TypeScript checks that every declared function, HTTP group and local component is covered. The counter package ships its own implementation.
+Both declarations have the same `make` method. The first argument tells Alchemy which module to bundle. The second supplies the implementations. TypeScript checks that every declared function, HTTP action and local component is covered. The counter package ships its own implementation.
 
 `Archive.make` gives Press a Layer containing the archive’s module URL and its handler Layer. Loading Press leaves the archive handlers unbuilt. When Convex calls an archive function, it loads the archive module directly and builds its handlers there.
 
@@ -83,11 +83,11 @@ With a single handler, pass its Layer directly as the second argument. A tables-
 
 ## Follow an HTTP request
 
-In [the HTTP module](./src/http.ts), `Latest` describes `GET /latest.txt` and its two possible text responses. `PressHttp` collects the routes. `PressHttpLive` implements the group with Effect’s `HttpApiBuilder.group`.
+In [the HTTP module](./src/http.ts), `Latest` describes `GET /latest.txt` and its two possible text responses. The Layer below it, `LatestLive`, implements the action. The backend lists `http: [Latest]` and merges `LatestLive` with the other handlers.
 
 The handler calls [PrintEdition](./src/print.ts), an internal Node.js action. It returns the latest edition with an ETag, or a 404 if the archive is empty. The browser can request the text over HTTP without calling the internal action directly.
 
-In this provider preview, Convex registers a wildcard per HTTP method. Convex reports `GET /*` and Effect matches `/latest.txt` inside that handler. An unknown path returns 404.
+Convex registers `GET /latest.txt` directly. An unknown path returns 404 before the handler runs.
 
 ## When to call `mount`
 
