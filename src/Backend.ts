@@ -6,7 +6,7 @@ import { Counter } from "./counter.ts";
 import { Headlines } from "./headlines.ts";
 import { Latest, LatestLive } from "./http/latest.ts";
 import { PrintEdition } from "./print.ts";
-import { PrintEditionLive } from "./print.node.ts";
+import { PrintEditionLive } from "./print.live.ts";
 import { Publish, PublishLive } from "./publish.ts";
 import { Read, ReadLive } from "./read.ts";
 import { Submit, SubmitLive } from "./submit.ts";

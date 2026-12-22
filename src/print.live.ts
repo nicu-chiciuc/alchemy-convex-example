@@ -5,9 +5,10 @@ import * as Layer from "effect/Layer";
 import { PrintEdition } from "./print.ts";
 import { Read } from "./read.ts";
 
-export const PrintEditionLive = Layer.succeed(
-  PrintEdition,
-  Effect.fn(function* () {
+export const PrintEditionLive = Layer.succeed(PrintEdition, {
+  main: import.meta.url,
+  runtime: "node",
+  handler: Effect.fn(function* () {
     const { latest } = yield* Convex.run(Read);
     if (!latest) return null;
 
@@ -16,4 +17,4 @@ export const PrintEditionLive = Layer.succeed(
     const etag = createHash("sha256").update(text).digest("hex");
     return { text, etag };
   }),
-);
+});

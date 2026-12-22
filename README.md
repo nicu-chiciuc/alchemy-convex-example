@@ -37,7 +37,7 @@ const site = yield* Cloudflare.Website.EffectUI("Website", {
 });
 ```
 
-This example uses preview packages from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616). The lockfile pins the builds, including the Convex provider at `a62478c`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. You can type-check the app before the first deploy.
+This example uses preview packages from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616). The lockfile pins the builds, including the Convex provider at `620e50d`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. You can type-check the app before the first deploy.
 
 The stack imports the default export of [the backend module](./src/Backend.ts) as `PressLive` and supplies it with `Effect.provide(PressLive)`. The sample creates its own project so it won't replace another app's functions.
 
@@ -109,13 +109,13 @@ The name identifies the stored data. Keep `"archive"` to keep reading the existi
 1. [The browser page](./web/Press.ts) is an [Effect UI](https://ui.effect.website) component. A Subscription follows the live front page, and a Command submits a headline. [main.ts](./web/main.ts) connects them to Convex through the Convex browser client, and `Convex.api` types the calls from the type of the backend, with no generated code.
 2. [The submit mutation](./src/submit.ts) saves the headline and increments a counter from [@convex-dev/sharded-counter](https://www.npmjs.com/package/@convex-dev/sharded-counter). Each edition has room for 20 headlines.
 3. At the start of each minute, the internal [publish mutation](./src/publish.ts) saves the queue in the [archive component](./src/archive/archive.ts) and clears it in one transaction. An empty minute leaves the last edition intact.
-4. The [live query](./src/read.ts) updates everyone’s front page and shows the previous four editions. The optional [plain text edition](./src/http/latest.ts) at `/latest.txt` uses a [Node.js action](./src/print.node.ts) to format the text and compute its SHA-256 ETag.
+4. The [live query](./src/read.ts) updates everyone’s front page and shows the previous four editions. The optional [plain text edition](./src/http/latest.ts) at `/latest.txt` uses a [Node.js action](./src/print.live.ts) to format the text and compute its SHA-256 ETag.
 
 ## One file per function
 
 Each query, mutation and HTTP action keeps its declaration and implementation together, in a file named after it. HTTP actions are in [src/http](./src/http).
 
-The Node.js action is the exception. Its declaration is in [print.ts](./src/print.ts) and says `runtime: "node"`. Its Layer is in [print.node.ts](./src/print.node.ts). Alchemy leaves `*.node.ts` files out of the bundle for Convex's default runtime, which can't load Node.js code.
+The Node.js action is the exception. Its declaration is in [print.ts](./src/print.ts), which other functions import. Its Layer is in [print.live.ts](./src/print.live.ts) and says `runtime: "node"`. Alchemy leaves that file out of the bundle for Convex's default runtime, which can't load Node.js code. `main: import.meta.url` tells it which file to leave out.
 
 ## GitHub Actions
 
