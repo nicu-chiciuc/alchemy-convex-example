@@ -1,8 +1,7 @@
-import * as Convex from "@alchemy.run/convex/Server";
+import * as Convex from "@alchemy.run/convex";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import * as Schema from "effect/Schema";
 import { Archive } from "./archive/archive.ts";
 import { Save } from "./archive/save.ts";
 import { editionSize } from "./edition.ts";
@@ -10,7 +9,6 @@ import { Headlines } from "./headlines.ts";
 
 export class Publish extends Convex.Mutation<Publish>()("press:publish", {
   internal: true,
-  args: Schema.Struct({}),
 }) {}
 
 export const PublishLive = Layer.succeed(

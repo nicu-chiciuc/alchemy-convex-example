@@ -1,4 +1,4 @@
-import * as Convex from "@alchemy.run/convex/Server";
+import * as Convex from "@alchemy.run/convex";
 import * as Effect from "effect/Effect";
 import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
 import * as Response from "effect/http/HttpServerResponse";
@@ -16,7 +16,7 @@ export class Latest extends Convex.HttpAction<Latest>()({
 export const LatestLive = Layer.succeed(
   Latest,
   Effect.fn(function* () {
-    const edition = yield* Convex.run(PrintEdition, {}).pipe(Effect.orDie);
+    const edition = yield* Convex.run(PrintEdition);
     if (!edition) return yield* Effect.fail("No edition yet.\n");
     return Response.text(edition.text, { headers: { etag: '"' + edition.etag + '"' } });
   }),

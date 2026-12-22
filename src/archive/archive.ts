@@ -1,4 +1,4 @@
-import * as Convex from "@alchemy.run/convex/Server";
+import * as Convex from "@alchemy.run/convex";
 import * as Layer from "effect/Layer";
 import { Editions } from "./editions.ts";
 import { Recent, RecentLive } from "./recent.ts";

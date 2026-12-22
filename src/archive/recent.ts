@@ -1,4 +1,4 @@
-import * as Convex from "@alchemy.run/convex/Server";
+import * as Convex from "@alchemy.run/convex";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
@@ -6,7 +6,6 @@ import { Edition } from "../edition.ts";
 import { Editions } from "./editions.ts";
 
 export class Recent extends Convex.Query<Recent>()("editions:recent", {
-  args: Schema.Struct({}),
   returns: Schema.Array(Edition),
 }) {}
 

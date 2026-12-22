@@ -37,7 +37,7 @@ const site = yield* Cloudflare.Website.EffectUI("Website", {
 });
 ```
 
-This example uses preview packages from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616). The lockfile pins the builds, including the Convex provider at `aeb324b`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. You can type-check the app before the first deploy.
+This example uses preview packages from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616). The lockfile pins the builds, including the Convex provider at `a62478c`. Alchemy reads the TypeScript exports, generates the Convex entry points and pushes the bundle directly. You can type-check the app before the first deploy.
 
 The stack imports the default export of [the backend module](./src/Backend.ts) as `PressLive` and supplies it with `Effect.provide(PressLive)`. The sample creates its own project so it won't replace another app's functions.
 
@@ -100,7 +100,7 @@ const Evening = Archive.mount({ name: "evening" });
 const components = [Morning, Evening, Counter] as const;
 ```
 
-Pass this list as the `components` property of `Press`. The parent picks which archive to call. For example, `yield* Morning.run(Recent, {})` reads only the morning editions. Press still includes `ArchiveLive` once in `Layer.mergeAll`. Both archives run the same code and Convex keeps their tables separate.
+Pass this list as the `components` property of `Press`. The parent picks which archive to call. For example, `yield* Morning.run(Recent)` reads only the morning editions. Press still includes `ArchiveLive` once in `Layer.mergeAll`. Both archives run the same code and Convex keeps their tables separate.
 
 The name identifies the stored data. Keep `"archive"` to keep reading the existing editions. A new name starts a separate archive. For a component with HTTP routes or environment variables, the parent can also set `httpPrefix` and `env` on each mount.
 

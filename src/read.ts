@@ -1,4 +1,4 @@
-import * as Convex from "@alchemy.run/convex/Server";
+import * as Convex from "@alchemy.run/convex";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
@@ -9,7 +9,6 @@ import { Edition, editionSize } from "./edition.ts";
 import { Headlines } from "./headlines.ts";
 
 export class Read extends Convex.Query<Read>()("press:read", {
-  args: Schema.Struct({}),
   returns: Schema.Struct({
     capacity: Schema.Number,
     submitted: Schema.Number,
@@ -23,7 +22,7 @@ export const ReadLive = Layer.succeed(
   Read,
   Effect.fn(function* () {
     const waiting = yield* Headlines.query().take(editionSize);
-    const [latest, ...previous] = yield* Archive.run(Recent, {});
+    const [latest, ...previous] = yield* Archive.run(Recent);
     return {
       capacity: editionSize,
       submitted: yield* Convex.callQuery(Counter.api.public.count, { name: "submitted" }),

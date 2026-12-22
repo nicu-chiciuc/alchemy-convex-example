@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import * as Convex from "@alchemy.run/convex/Server";
+import * as Convex from "@alchemy.run/convex";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { PrintEdition } from "./print.ts";
@@ -8,7 +8,7 @@ import { Read } from "./read.ts";
 export const PrintEditionLive = Layer.succeed(
   PrintEdition,
   Effect.fn(function* () {
-    const { latest } = yield* Convex.run(Read, {});
+    const { latest } = yield* Convex.run(Read);
     if (!latest) return null;
 
     const date = new Date(latest.publishedAt).toISOString();

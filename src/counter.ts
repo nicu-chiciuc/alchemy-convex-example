@@ -1,4 +1,4 @@
-import * as Convex from "@alchemy.run/convex/Server";
+import * as Convex from "@alchemy.run/convex";
 import type { ComponentApi } from "@convex-dev/sharded-counter/_generated/component.js";
 
 export const Counter = Convex.Component<ComponentApi>("counter", {
