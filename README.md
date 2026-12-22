@@ -63,12 +63,14 @@ const backend = yield* Backend.deploy({ deployment });
 
 ## Routes and the Node.js action
 
-The deploy prints an `httpUrl`. Use it to read and add to-dos from a terminal:
+The page doesn't use the HTTP routes. Try them from a terminal:
 
 ```sh
-curl "$HTTP_URL/todos"
-curl "$HTTP_URL/todos" --json '{"text":"Buy milk"}'
+curl https://hardy-cormorant-436.convex.site/todos
+curl https://hardy-cormorant-436.convex.site/todos --json '{"text":"Buy milk"}'
 ```
+
+For your own copy, use the `httpUrl` that the deploy prints.
 
 Checked to-dos are green. The color comes from `styleText` in `node:util`, which Convex's default runtime doesn't have. A to-do list doesn't need this. It is here to show an action that runs in Node.js.
 
