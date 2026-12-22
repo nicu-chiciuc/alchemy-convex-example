@@ -30,9 +30,8 @@ The other functions have the same two parts. Where to find each feature:
 | A scheduled mutation that calls two components in one transaction | [todos/clearDone.ts](./src/todos/clearDone.ts) |
 | A component of our own | [history/History.ts](./src/history/History.ts) |
 | A component from npm, called with Convex's `ctx` | [counter.ts](./src/counter.ts) and [todos/history.ts](./src/todos/history.ts) |
-| An HTTP route that reads JSON and answers with a typed error | [http/postTodo.ts](./src/http/postTodo.ts) |
-| An HTTP route that answers with text | [http/getTodos.ts](./src/http/getTodos.ts) |
-| A Node.js action | [terminal/render.ts](./src/terminal/render.ts) and [terminal/render.live.ts](./src/terminal/render.live.ts) |
+| An HTTP route | [http/csv.ts](./src/http/csv.ts) |
+| A Node.js action | [csv/create.ts](./src/csv/create.ts) and [csv/create.live.ts](./src/csv/create.live.ts) |
 | Typed calls from the browser | [web/backend.ts](./web/backend.ts) |
 
 ## Put the app together
@@ -42,8 +41,8 @@ The other functions have the same two parts. Where to find each feature:
 ```ts
 export const Backend = Convex.Server("Backend", {
   schema: [Todos],
-  functions: [ListTodos, AddTodo, ToggleTodo, ListHistory, ClearDone, RenderTodos],
-  http: [GetTodos, PostTodo],
+  functions: [ListTodos, AddTodo, ToggleTodo, ListHistory, ClearDone, CreateCsv],
+  http: [GetCsv],
   crons: [Convex.cronJob("Clear done to-dos", Cron.parseUnsafe("* * * * *"), ClearDone)],
   components: [History, Counter],
 });
@@ -61,28 +60,19 @@ const deployment = yield* Convex.Deployment("Deployment", { project, type: "prev
 const backend = yield* Backend.deploy({ deployment });
 ```
 
-## Routes and the Node.js action
+## The download link
 
-The page doesn't use the HTTP routes. Try them from a terminal:
-
-```sh
-curl https://hardy-cormorant-436.convex.site/todos
-curl https://hardy-cormorant-436.convex.site/todos --json '{"text":"Buy milk"}'
-```
-
-For your own copy, use the `httpUrl` that the deploy prints.
-
-Checked to-dos are green. The color comes from `styleText` in `node:util`, which Convex's default runtime doesn't have. A to-do list doesn't need this. It is here to show an action that runs in Node.js.
+The page's Download link opens the HTTP route `/todos`. The route runs an action that writes the list as CSV with `csv-stringify`, an npm package that needs Node.js.
 
 The Layer says where the action runs, and its declaration and callers don't change:
 
 ```ts
-export const RenderTodosLive = Layer.succeed(RenderTodos, {
+export const CreateCsvLive = Layer.succeed(CreateCsv, {
   main: import.meta.url,
   runtime: "node",
 ```
 
-A Node.js Layer needs a file of its own, because Alchemy leaves that file out of the bundle for the default runtime. Functions with the same prefix share a runtime, so the action is `terminal:render` and not `todos:render`.
+A Node.js Layer needs a file of its own, because Alchemy leaves that file out of the bundle for the default runtime. Functions with the same prefix share a runtime, so the action is `csv:create` and not `todos:csv`.
 
 ## Try it in your own Convex project
 
