@@ -4,7 +4,7 @@ import * as HttpApiSchema from "effect/http-api/HttpApiSchema";
 import * as Response from "effect/http/HttpServerResponse";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
-import { PrintEdition } from "./print.ts";
+import { PrintEdition } from "../print.ts";
 
 export class Latest extends Convex.HttpAction<Latest>()({
   method: "GET",

@@ -83,7 +83,7 @@ With a single handler, pass its Layer directly as the second argument. A tables-
 
 ## Follow an HTTP request
 
-In [the HTTP module](./src/http.ts), `Latest` describes `GET /latest.txt` and its two possible text responses. The Layer below it, `LatestLive`, implements the action. The backend lists `http: [Latest]` and merges `LatestLive` with the other handlers.
+In [http/latest.ts](./src/http/latest.ts), `Latest` describes `GET /latest.txt` and its two possible text responses. The Layer below it, `LatestLive`, implements the action. The backend lists `http: [Latest]` and merges `LatestLive` with the other handlers.
 
 The handler calls [PrintEdition](./src/print.ts), an internal Node.js action. It returns the latest edition with an ETag, or a 404 if the archive is empty. The browser can request the text over HTTP without calling the internal action directly.
 
@@ -109,11 +109,11 @@ The name identifies the stored data. Keep `"archive"` to keep reading the existi
 1. [The browser page](./web/Press.ts) is an [Effect UI](https://ui.effect.website) component. A Subscription follows the live front page, and a Command submits a headline. [main.ts](./web/main.ts) connects them to Convex through the Convex browser client, and `Convex.api` types the calls from the type of the backend, with no generated code.
 2. [The submit mutation](./src/submit.ts) saves the headline and increments a counter from [@convex-dev/sharded-counter](https://www.npmjs.com/package/@convex-dev/sharded-counter). Each edition has room for 20 headlines.
 3. At the start of each minute, the internal [publish mutation](./src/publish.ts) saves the queue in the [archive component](./src/archive/archive.ts) and clears it in one transaction. An empty minute leaves the last edition intact.
-4. The [live query](./src/read.ts) updates everyone’s front page and shows the previous four editions. The optional [plain text edition](./src/http.ts) at `/latest.txt` uses a [Node.js action](./src/print.node.ts) to format the text and compute its SHA-256 ETag.
+4. The [live query](./src/read.ts) updates everyone’s front page and shows the previous four editions. The optional [plain text edition](./src/http/latest.ts) at `/latest.txt` uses a [Node.js action](./src/print.node.ts) to format the text and compute its SHA-256 ETag.
 
 ## One file per function
 
-Each query and mutation keeps its declaration and implementation together.
+Each query, mutation and HTTP action keeps its declaration and implementation together, in a file named after it. HTTP actions are in [src/http](./src/http).
 
 The Node.js action is the exception. Its declaration is in [print.ts](./src/print.ts) and says `runtime: "node"`. Its Layer is in [print.node.ts](./src/print.node.ts). Alchemy leaves `*.node.ts` files out of the bundle for Convex's default runtime, which can't load Node.js code.
 
