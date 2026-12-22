@@ -3,7 +3,7 @@ import * as Schema from "effect/Schema";
 
 export const maxTodos = 20;
 
-// One line without control characters, so it is safe to print in a terminal.
+// One line of up to 100 characters.
 export const TodoText = Schema.String.check(
   Schema.isTrimmed(),
   Schema.isPattern(/^[^\p{Cc}]{1,100}$/u),

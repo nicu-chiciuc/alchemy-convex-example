@@ -20,6 +20,9 @@ importers:
       convex:
         specifier: 1.51.2
         version: 1.51.2
+      csv-stringify:
+        specifier: 6.9.0
+        version: 6.9.0
       effect:
         specifier: 4.2.1
         version: 4.2.1
@@ -1220,6 +1223,9 @@ packages:
       react:
         optional: true
 
+  csv-stringify@6.9.0:
+    resolution: {integrity: sha512-6b3e29CILFfSQ2nDRuZMRROzQOpPuJ+s8zPB5H7eK5ncXBbFOyVuRLU5Sx/zAUmVri3Ly49GyC8NEme4SVSAbA==}
+
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
     engines: {node: '>=8'}
@@ -2292,6 +2298,8 @@ snapshots:
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
+
+  csv-stringify@6.9.0: {}
 
   detect-libc@2.1.2: {}
 

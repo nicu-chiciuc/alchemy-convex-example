@@ -16,6 +16,7 @@
     "@convex-dev/sharded-counter": "0.2.4",
     "alchemy": "https://pkg.alchemy.run/alchemy/pr:4616:620e50d",
     "convex": "1.51.2",
+    "csv-stringify": "6.9.0",
     "effect": "4.2.1"
   },
   "devDependencies": {
