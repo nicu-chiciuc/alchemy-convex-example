@@ -5,7 +5,8 @@ import { CreateCsv } from "../csv/create.ts";
 
 export class GetCsv extends Convex.HttpAction<GetCsv>()({
   method: "GET",
-  path: "/todos.csv",
+  // Not `/todos.csv`: Convex Cloud caches paths that end in `.csv`, so the list would be old.
+  path: "/todos",
   success: CreateCsv.returns.pipe(HttpApiSchema.asText({ contentType: "text/csv; charset=utf-8" })),
 }) {}
 

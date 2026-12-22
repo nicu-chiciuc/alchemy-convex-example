@@ -62,7 +62,7 @@ const backend = yield* Backend.deploy({ deployment });
 
 ## The download link
 
-The page's Download link opens the HTTP route `/todos.csv`. The route runs an action that writes the list as CSV with `csv-stringify`, an npm package that needs Node.js.
+The page's Download link opens the HTTP route `/todos`. The route runs an action that writes the list as CSV with `csv-stringify`, an npm package that needs Node.js.
 
 The Layer says where the action runs, and its declaration and callers don't change:
 
