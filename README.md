@@ -61,9 +61,16 @@ const deployment = yield* Convex.Deployment("Deployment", { project, type: "prev
 const backend = yield* Backend.deploy({ deployment });
 ```
 
-## The Node.js action
+## Routes and the Node.js action
 
-Checked to-dos are green when you run `curl` on `/todos`. The color comes from `styleText` in `node:util`, which Convex's default runtime doesn't have. A to-do list doesn't need this. It is here to show an action that runs in Node.js.
+The deploy prints an `httpUrl`. Use it to read and add to-dos from a terminal:
+
+```sh
+curl "$HTTP_URL/todos"
+curl "$HTTP_URL/todos" --json '{"text":"Buy milk"}'
+```
+
+Checked to-dos are green. The color comes from `styleText` in `node:util`, which Convex's default runtime doesn't have. A to-do list doesn't need this. It is here to show an action that runs in Node.js.
 
 The Layer says where the action runs, and its declaration and callers don't change:
 

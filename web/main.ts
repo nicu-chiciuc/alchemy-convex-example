@@ -7,7 +7,7 @@ import { BackendClient } from "./backend.ts";
 const root = document.getElementById("app");
 if (root === null) throw new Error("index.html has no #app");
 
-BrowserHost.mount(App, { siteUrl: import.meta.env.VITE_CONVEX_SITE_URL }, root).pipe(
+BrowserHost.mount(App, {}, root).pipe(
   Layer.provide(commands),
   Layer.provide(BackendClient.layer),
   Layer.launch,

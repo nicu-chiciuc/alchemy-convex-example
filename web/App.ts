@@ -64,13 +64,10 @@ class Toggle extends Command.Service<Toggle>()("Toggle", {
 
 export const commands = Layer.mergeAll(Add.layer, Toggle.layer);
 
-const source = "https://github.com/nicu-chiciuc/alchemy-convex-example/blob/main/src/";
-
 export const App = Html.component({
   name: "App",
-  props: Schema.Struct({ siteUrl: Schema.String }),
   model: Schema.Struct({
-    todos: Schema.NullOr(Schema.Array(Todo)),
+    todos: Schema.Array(Todo),
     history: History,
     draft: Schema.String,
     adding: Schema.Boolean,
@@ -79,7 +76,7 @@ export const App = Html.component({
   message: Message,
 }).make({
   init: () => ({
-    todos: null,
+    todos: [],
     history: { total: 0, recent: [] },
     draft: "",
     adding: false,
@@ -115,61 +112,36 @@ export const App = Html.component({
       ),
     ),
   ],
-  view: (h, { todos, history, draft, notice }) => {
-    /** Names the function behind a part of the page, and links to its file. */
-    const by = (name: string, file: string) =>
-      h.a
-        .class("by")
-        .attr("href", source + file)
-        .children(name);
-    const url = `${h.props.siteUrl}/todos`;
-    return h.main.children(
-      h.section.children(
-        h.form.on("submit", Message.Submitted()).children(
-          h.input
-            .attr("aria-label", "New to-do")
-            .attr("placeholder", "Buy milk")
-            .attr("maxlength", "100")
-            .attr("autocomplete", "off")
-            .value(draft)
-            .on("input", ({ value }) => Message.Typed({ text: value })),
-          h.button("Add"),
-        ),
-        h.p.class("notice").attr("role", "status").children(notice),
-        by("todos:add", "todos/add.ts"),
+  view: (h, { todos, history, draft, notice }) =>
+    h.main.children(
+      h.form.on("submit", Message.Submitted()).children(
+        h.input
+          .attr("aria-label", "New to-do")
+          .attr("placeholder", "Buy milk")
+          .attr("maxlength", "100")
+          .attr("autocomplete", "off")
+          .value(draft)
+          .on("input", ({ value }) => Message.Typed({ text: value })),
+        h.button("Add"),
       ),
-      h.section.children(
-        todos?.length === 0 && h.p("Nothing to do."),
-        h.ul.children(
-          ...(todos ?? []).map((todo) =>
-            h.li.key(todo._id).children(
-              h.label.children(
-                h.input
-                  .attr("type", "checkbox")
-                  .prop("checked", todo.done)
-                  .on("change", Message.Toggled({ id: todo._id })),
-                h.span(todo.text),
-              ),
+      h.p.class("notice").attr("role", "status").children(notice),
+      h.ul.children(
+        ...todos.map((todo) =>
+          h.li.key(todo._id).children(
+            h.label.children(
+              h.input
+                .attr("type", "checkbox")
+                .prop("checked", todo.done)
+                .on("change", Message.Toggled({ id: todo._id })),
+              h.span(todo.text),
             ),
           ),
         ),
-        by("todos:list", "todos/list.ts"),
-        by("todos:toggle", "todos/toggle.ts"),
       ),
-      h.section.children(
-        h.h2(`${history.total} done`),
-        h.p("Every minute, checked to-dos move here."),
-        h.ul.children(...history.recent.map((text) => h.li(text))),
-        by("todos:history", "todos/history.ts"),
-        by("todos:clearDone", "todos/clearDone.ts"),
-      ),
-      h.section.children(
-        h.h2("From a terminal"),
-        h.pre(`curl ${url}\n\ncurl ${url} --json '{"text":"Buy milk"}'`),
-        by("GET /todos", "http/getTodos.ts"),
-        by("POST /todos", "http/postTodo.ts"),
-        by("terminal:render", "terminal/render.live.ts"),
-      ),
-    );
-  },
+      history.total > 0 &&
+        h.section.children(
+          h.h2(`${history.total} done`),
+          h.ul.children(...history.recent.map((text) => h.li(text))),
+        ),
+    ),
 });

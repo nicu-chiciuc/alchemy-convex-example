@@ -31,10 +31,7 @@ export default Alchemy.Stack(
     const site = yield* Cloudflare.Website.EffectUI("Website", {
       ...(production && { name: "convex-todo" }),
       rootDir: "web",
-      env: {
-        VITE_CONVEX_URL: backend.url,
-        VITE_CONVEX_SITE_URL: deployment.siteUrl,
-      },
+      env: { VITE_CONVEX_URL: backend.url },
     });
 
     return { url: site.url, httpUrl: deployment.siteUrl };
