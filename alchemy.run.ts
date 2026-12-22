@@ -4,13 +4,13 @@ import * as Alchemy from "alchemy";
 import * as RemovalPolicy from "alchemy/RemovalPolicy";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import PressLive, { Press } from "./src/Backend.ts";
+import BackendLive, { Backend } from "./src/Backend.ts";
 
 // Local demos keep their own state and never touch the shared deployment.
 const repository = process.env.GITHUB_REPOSITORY;
 
 export default Alchemy.Stack(
-  repository ?? "MinutePress",
+  repository ?? "ConvexTodo",
   {
     providers: Layer.mergeAll(Cloudflare.providers(), Convex.providers()),
     state: repository
@@ -24,17 +24,12 @@ export default Alchemy.Stack(
     );
     const deployment = yield* Convex.Deployment("Deployment", {
       project,
-      ...(production
-        ? { type: "prod", reference: "prod/minute-press", isDefault: true }
-        : { type: "preview" }),
+      type: production ? "prod" : "preview",
     });
-
-    // `backend.url` is set by the push, so the page is built only after it.
-    const backend = yield* Press.deploy({ deployment });
+    const backend = yield* Backend.deploy({ deployment });
 
     const site = yield* Cloudflare.Website.EffectUI("Website", {
-      // Production answers at minute-press.<subdomain>.workers.dev. Other stages get generated names.
-      ...(production ? { name: "minute-press" } : {}),
+      ...(production && { name: "convex-todo" }),
       rootDir: "web",
       env: {
         VITE_CONVEX_URL: backend.url,
@@ -42,6 +37,6 @@ export default Alchemy.Stack(
       },
     });
 
-    return { url: site.url, convexUrl: backend.url };
-  }).pipe(Effect.provide(PressLive)),
+    return { url: site.url, httpUrl: deployment.siteUrl };
+  }).pipe(Effect.provide(BackendLive)),
 );
