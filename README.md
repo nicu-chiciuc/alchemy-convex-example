@@ -91,7 +91,7 @@ Anyone with the URL can change the list. When you're done, delete the project an
 pnpm run destroy
 ```
 
-This example uses preview packages from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned in the lockfile. The Convex provider is at `620e50d`.
+This example uses preview packages from [Alchemy PR #4616](https://github.com/alchemy-run/alchemy/pull/4616), pinned in the lockfile. The Convex provider is at `df56345`.
 
 ## GitHub Actions
 
